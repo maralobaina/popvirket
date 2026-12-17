@@ -59,12 +59,11 @@
            for skærmlæsere, da videoen selv er skjult for dem -->
       <a class="hero" href="om-popvirket.html" aria-label="Læs om Popvirket">
         <!-- Videoen er pynt og har ingen lyd, så den skjules for skærmlæsere.
-             Ingen "controls" + de tre disable-attributter sørger for, at browseren
-             ikke viser afspilningsknapper, billede-i-billede eller AirPlay ovenpå -->
+             Ingen "controls": browseren viser ingen afspilningsknapper.
+             CSS'en (pointer-events: none) gør, at man ikke kan klikke på selve
+             videoen, så et klik går videre til linket -->
         <video class="hero-video" autoplay muted loop playsinline preload="metadata"
-               poster="img/hero-poster.webp" aria-hidden="true" tabindex="-1"
-               disablepictureinpicture disableremoteplayback
-               controlslist="nodownload nofullscreen noremoteplayback">
+               poster="img/hero-poster.webp" aria-hidden="true">
           <source src="video/hero.mp4" type="video/mp4">
         </video>
       </a>
