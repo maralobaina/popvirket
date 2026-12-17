@@ -1,25 +1,852 @@
-/* Farver og fonte fra designguiden */
+/* =========================================================
+   POPVIRKET – FORSIDE
+   Mobile first: grundreglerne er til mobil.
+   Større skærme får ekstra regler i min-width media queries
+   (768px = tablet, 1024px = desktop).
+   ========================================================= */
+
+
+/* ---------- 1. Designguide (variabler) ---------- */
 :root {
-  --pink: [farvekode 1];
-  --sort: [farvekode 2];
-  --font-overskrift: [font];
-  --font-tekst: [font];
+  /* Farver */
+  --white: #F6F6F6;
+  --black: #1A1C20;
+  --lightblack: #525252;
+  --pink: #FF7A9D;
+  --yellow: #FFFFDA;
+
+  /* Skrifttype */
+  --font: "Geist", Arial, sans-serif;
+
+  /* Skriftstørrelser: clamp(mindst, flydende, størst)
+     Den største værdi er desktop-størrelsen fra Figma */
+  --h1: clamp(2rem, 3.8vw, 3.75rem);                    /* 32px → 60px (mindre end Figmas 100px) */
+  --h3: clamp(1.25rem, 1rem + 1.2vw, 2.25rem);          /* 20px → 36px (mindre end Figmas 44.5px) */
+  --brod: clamp(1.0625rem, 0.9rem + 0.6vw, 1.5625rem);  /* 17px → 25px */
+  --menu: clamp(1rem, 0.9rem + 0.25vw, 1.125rem);       /* 16px → 18px (mindre end Figmas 22px) */
+  --footer: clamp(1rem, 0.95rem + 0.15vw, 1.125rem);    /* 16px → 18px */
+  --ydelse: clamp(1rem, 0.85rem + 0.75vw, 1.6875rem);   /* 16px → 27px (mindre end Figmas 31px) */
+
+  /* Figma angiver letter-spacing som -1.9 %. Det svarer til -0.019em
+     (fx -0.475px ved 25px), så det skalerer med skriftstørrelsen */
+  --tracking: -0.019em;
+
+  /* Afstand fra skærmkant til indhold */
+  --kant: 22px;
+  --max-bredde: 1512px;
+  --header-hoejde: 67px; /* bruges af variant B */
 }
 
-/* Grundlæggende nulstilling */
-* {
+
+/* ---------- 2. Nulstilling og basis ---------- */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
+
+/* Når man hopper til et anker (fx #indhold), lander indholdet
+   under den faste menu i stedet for bag den */
+html {
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--white);
+  color: var(--black);
+  font-family: var(--font);
+  font-size: var(--brod);
+  line-height: 1.7;
+  letter-spacing: var(--tracking);
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
 img,
 video {
-  max-width: 100%;
   display: block;
+  max-width: 100%;
+  height: auto;
 }
 
-/* Mobile-first: styling til mobil først, større skærme længere nede */
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
+button {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Synlig fokus-tilstand, når man bruger tastatur */
+:focus-visible {
+  outline: 3px solid var(--black);
+  outline-offset: 3px;
+}
+
+/* Skjuler tekst visuelt, men skærmlæsere kan stadig læse den */
+.visuelt-skjult {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* "Spring til indhold"-link: skjult indtil det får fokus */
+.spring-over {
+  position: absolute;
+  left: var(--kant);
+  top: -100px;
+  z-index: 100;
+  padding: 10px 16px;
+  background-color: var(--pink);
+  color: var(--white);
+}
+
+.spring-over:focus {
+  top: 10px;
+}
+
+/* Fælles: alt indhold holder samme afstand til kanten
+   og bliver ikke bredere end Figma-rammen (1512px) */
+.header,
+main,
+.footer {
+  width: 100%;
+  max-width: var(--max-bredde);
+  margin-inline: auto;
+  padding-inline: var(--kant);
+}
+
+
+/* ---------- 3. Menu (mobil) ---------- */
+/* sticky: menuen ligger øverst og følger med, når man scroller.
+   Baggrunden er bevidst gennemsigtig, så indholdet kan ses igennem */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 12px;
+  background-color: transparent;
+}
+
+.logo {
+  display: block;
+  width: 56px;
+}
+
+/* Burgerknap med tre streger */
+.menu-knap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 10px 6px;
+}
+
+.menu-knap-streg {
+  display: block;
+  height: 2px;
+  background-color: var(--black);
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.3s ease;
+}
+
+/* Når menuen er åben, bliver stregerne til et kryds */
+.menu-knap[aria-expanded="true"] .menu-knap-streg:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-knap[aria-expanded="true"] .menu-knap-streg:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-knap[aria-expanded="true"] .menu-knap-streg:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobilmenu: et panel, der glider ned fra toppen af skærmen.
+   Lukket: clip-path klipper hele panelet væk (intet er synligt).
+   Åben (.er-aaben fra main.js): clip-path viser det hele.
+   Fordi clip-path har en transition, "rulles" panelet blødt ned. */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: -1; /* bag logo og burgerknap, men stadig over resten af siden */
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 96px var(--kant) 40px; /* plads til logo og knap øverst */
+  background-color: var(--white); /* panelet dækker toppen, så intet skinner igennem */
+  border-bottom: 2px solid var(--pink);
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden; /* lukket menu kan ikke nås med tab-tasten */
+  transition: clip-path 0.5s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.5s;
+}
+
+.nav.er-aaben {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* Store menupunkter i Geist Medium, som H1 */
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+/* Menupunkterne toner ind og glider op én efter én */
+.nav-links li,
+.some {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.nav.er-aaben .nav-links li,
+.nav.er-aaben .some {
+  opacity: 1;
+  transform: none;
+}
+
+.nav.er-aaben .nav-links li:nth-child(1) { transition-delay: 0.15s; }
+.nav.er-aaben .nav-links li:nth-child(2) { transition-delay: 0.2s; }
+.nav.er-aaben .nav-links li:nth-child(3) { transition-delay: 0.25s; }
+.nav.er-aaben .nav-links li:nth-child(4) { transition-delay: 0.3s; }
+.nav.er-aaben .some { transition-delay: 0.35s; }
+
+/* Siden bag menuen kan ikke scrolles, mens menuen er åben */
+body.menu-aaben {
+  overflow: hidden;
+}
+
+/* Hover: selve teksten toner blødt over i pink (transition på farven) */
+.nav-links,
+.nav-links a,
+.sprog-knap {
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.sprog-knap:hover {
+  color: var(--pink);
+}
+
+.sprog {
+  display: flex;
+  gap: 6px;
+}
+
+/* Det valgte sprog står i sort, det andet i grå */
+.sprog-knap[aria-pressed="false"] {
+  color: var(--lightblack);
+}
+
+.some {
+  display: flex;
+  gap: 14px;
+}
+
+.some img {
+  width: 44px;
+}
+
+/* Læsbarhed: når et menupunkt ligger over et mørkt område (data-moerk i HTML),
+   giver main.js punktet klassen .er-moerk, og teksten skifter til lys.
+   Hover er stadig pink. Gælder ikke, når mobilmenuen er åben (den er hvid) */
+.nav:not(.er-aaben) .er-moerk,
+.nav:not(.er-aaben) .er-moerk .sprog-knap {
+  color: var(--white);
+}
+
+.nav:not(.er-aaben) .er-moerk .sprog-knap[aria-pressed="false"] {
+  color: rgba(246, 246, 246, 0.7);
+}
+
+.nav:not(.er-aaben) a.er-moerk:hover,
+.nav:not(.er-aaben) .er-moerk .sprog-knap:hover {
+  color: var(--pink);
+}
+
+.menu-knap.er-moerk[aria-expanded="false"] .menu-knap-streg {
+  background-color: var(--white);
+}
+
+
+/* ---------- 4. Overskrift og hero ---------- */
+.intro {
+  padding-top: 12px;
+}
+
+h1 {
+  max-width: 11em;
+  font-size: var(--h1);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.hero {
+  margin-top: 20px;
+  background-color: var(--lightblack); /* ses kun mens videoen indlæses */
+}
+
+.hero-video {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover; /* fylder boksen ud uden at blive forvrænget */
+  pointer-events: none; /* man kan ikke klikke på videoen, så ingen knapper dukker op */
+}
+
+/* Skjuler browserens egne videoknapper (Safari/Chrome og iPhone) */
+.hero-video::-webkit-media-controls,
+.hero-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+}
+
+
+/* ---------- 5. Tekst + cases (mobil = vandret karrusel) ---------- */
+.cases {
+  padding-top: 40px;
+}
+
+/* Underteksten er gjort mindre i samme forhold som H1 (højst 18px) */
+.cases-tekst {
+  max-width: 22em;
+  font-size: clamp(1rem, 0.9rem + 0.35vw, 1.125rem);
+}
+
+.cases-liste {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+  margin-inline-end: calc(var(--kant) * -1); /* karrusellen går helt ud til højre kant */
+  overflow-x: auto;
+  scroll-snap-type: x mandatory; /* billederne "klikker" på plads, når man swiper */
+}
+
+.case {
+  flex: 0 0 88%;
+  scroll-snap-align: start;
+}
+
+.case img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* --- Artistkort: billede + navn ---
+   figure er "rammen". Den er position: relative, så tint og navn
+   kan placeres oven på billedet med position: absolute */
+.case figure {
+  position: relative;
+  margin: 0; /* figure har som standard margin i browseren */
+}
+
+/* Tint: et lag oven på billedet (::after). To farver lagt ovenpå hinanden:
+   et strejf af pink og et let mørkt lag */
+.case figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(255, 122, 157, 0.15), rgba(255, 122, 157, 0.15)),
+    rgba(26, 28, 32, 0.3);
+  opacity: 1; /* MOBIL (standard): tint vises hele tiden, da der ikke findes hover */
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+/* Navnet nederst i højre hjørne. z-index: 1 lægger det over tint-laget.
+   flex-kolonne, så en ekstra linje senere lægger sig pænt under navnet */
+.case figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 40px 14px 12px;
+  color: var(--white);
+  text-align: right;
+  /* MOBIL (standard): et ekstra mørkt tint bag teksten, så navnet altid kan læses.
+     Gradienten går fra mørk i bunden til gennemsigtig opad */
+  background: linear-gradient(to top, rgba(26, 28, 32, 0.55), rgba(26, 28, 32, 0));
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.case-navn {
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* HOVER: kun på skærme med mus/trackpad. På touch-skærme vises navnet hele tiden */
+@media (hover: hover) {
+
+  /* Tint er skjult, indtil man holder musen over */
+  .case figure::after {
+    opacity: 0;
+  }
+
+  /* Navnet er skjult og ligger en smule lavere, indtil man holder musen over */
+  .case figcaption {
+    background: none; /* tint-laget giver kontrasten på desktop */
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  /* Ved hover eller tastaturfokus: tint toner frem, og navnet glider op */
+  .case:hover figure::after,
+  .case:focus-visible figure::after {
+    opacity: 1;
+  }
+
+  .case:hover figcaption,
+  .case:focus-visible figcaption {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Mindre bevægelse: tint og navn skifter med det samme, uden overgang */
+@media (prefers-reduced-motion: reduce) {
+  .case figure::after,
+  .case figcaption {
+    transition: none;
+  }
+}
+
+/* Logo-feltet er kun pynt og vises ikke i mobil-karrusellen */
+.case-logo {
+  display: none;
+}
+
+
+/* ---------- 6. Partnere ---------- */
+.partnere {
+  margin-top: 56px;
+  padding-block: 0.15em;
+  background-color: var(--yellow);
+  /* Gør sektionen til en "container", så teksten kan skaleres efter
+     sektionens bredde (cqi = 1 % af containerens bredde) */
+  container-type: inline-size;
+}
+
+/* Listen har en fast højde, så den gule boks ikke hopper,
+   når et kortere eller længere navn kommer frem */
+.partner-liste {
+  display: flex;
+  align-items: center;
+  height: calc(min(12.6cqi, 11.875rem) * 1.3);
+}
+
+.partner-navn {
+  font-size: min(12.6cqi, 11.875rem); /* "SYD FOR SOLEN" fylder hele bredden, højst 190px */
+  white-space: nowrap;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase; /* alle navne med store bogstaver som i Figma */
+}
+
+/* Kun det aktive navn vises. De andre skjules visuelt (som .visuelt-skjult),
+   så skærmlæsere stadig kan læse dem. Skiftet sker uden overgang: bang, bang */
+.partner-navn:not(.er-aktiv) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+
+/* ---------- 7. Ydelser ---------- */
+.ydelser {
+  padding-block: 40px;
+}
+
+.ydelser-liste {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ydelse {
+  padding: 10px 12px;
+  font-size: var(--ydelse);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: left;
+  /* Ingen transition her med vilje: pink skifter med det samme (hårdt),
+     så det føles hurtigt at gå igennem ydelserne */
+}
+
+/* HOVER (kun på skærme med mus): ydelsen bliver pink, men UDEN indre skygge.
+   Skyggen får den først, når den er klikket (.er-aktiv nedenfor) */
+@media (hover: hover) {
+  .ydelse:hover {
+    background-color: var(--pink);
+    color: var(--white);
+  }
+
+  /* Når musen er over en ANDEN ydelse, slukkes den aktive midlertidigt,
+     så kun én er pink ad gangen. :has() betyder "listen har en ydelse med hover" */
+  .ydelser-liste:has(.ydelse:hover) .ydelse.er-aktiv:not(:hover) {
+    background-color: transparent;
+    color: var(--black);
+    box-shadow: none;
+  }
+}
+
+/* Den aktive ydelse: pink baggrund og indre skygge som i Figma */
+.ydelse.er-aktiv {
+  background-color: var(--pink);
+  color: var(--white);
+  box-shadow: inset 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+.ydelse-beskrivelse {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 24px;
+  padding-inline: 12px;
+}
+
+.ydelse-tekst {
+  font-size: var(--h3);
+  line-height: 1.5;
+}
+
+.laes-mere {
+  color: var(--lightblack);
+}
+
+.laes-mere:hover {
+  text-decoration: underline;
+}
+
+
+/* ---------- 8. Showreel ---------- */
+.showreel {
+  padding-bottom: 40px;
+}
+
+/* PLADSHOLDER: grå boks i Wistia-videoens størrelse */
+.showreel-pladsholder {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background-color: var(--lightblack);
+}
+
+
+/* ---------- 9. Footer (mobil) ---------- */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding-block: 24px 120px; /* plads nederst, så de svævende knapper ikke dækker CVR */
+  font-size: var(--footer);
+}
+
+.footer-mails {
+  align-self: flex-start;
+}
+
+.footer-overskrift {
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.footer-mails a {
+  color: var(--lightblack);
+}
+
+.footer-mails a:hover {
+  text-decoration: underline;
+}
+
+.footer-logo {
+  width: min(320px, 90%);
+  aspect-ratio: 462 / 161;
+  object-fit: cover; /* skærer den tomme luft over og under teksten væk */
+}
+
+.footer-cvr {
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+
+/* ---------- 10. Svævende kontaktknapper ---------- */
+.kontakt-float {
+  position: fixed;
+  right: var(--kant);
+  bottom: 16px;
+  z-index: 40;
+  display: flex;
+  gap: 16px;
+}
+
+.kontakt-float img {
+  width: 56px;
+  transition: transform 0.2s ease;
+}
+
+.kontakt-float a:hover img {
+  transform: scale(1.08);
+}
+
+
+/* =========================================================
+   TABLET – fra 768px
+   ========================================================= */
 @media (min-width: 768px) {
-  /* Tablet og desktop */
+
+  /* Cases bliver et grid med 3 kolonner i stedet for en karrusel */
+  .cases-liste {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-inline-end: 0;
+    overflow: visible;
+  }
+
+  .case-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .case-logo img {
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  .ydelse {
+    padding: 14px 18px;
+  }
+
+  .showreel-pladsholder {
+    aspect-ratio: 1466 / 750; /* Figma-målene på desktop */
+  }
+
+  .kontakt-float img {
+    width: 80px;
+  }
+}
+
+
+/* =========================================================
+   DESKTOP – fra 1024px
+   ========================================================= */
+@media (min-width: 1024px) {
+
+  :root {
+    --kant: 23px;
+    --header-hoejde: 80px;
+  }
+
+  /* Menu: tre lige store dele i et grid – logo | links | ikoner.
+     "1fr auto 1fr" gør, at links altid står præcis i midten */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-block: 12px;
+  }
+
+  .logo {
+    width: 72px;
+  }
+
+  .menu-knap {
+    display: none;
+  }
+
+  /* nav fylder kolonne 2 og 3. "subgrid" låner headerens kolonner,
+     så links lander i midterkolonnen og ikonerne i højre kolonne */
+  .nav {
+    display: grid;
+    grid-column: 2 / 4;
+    grid-template-columns: subgrid;
+    align-items: center;
+    position: static;
+    z-index: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    /* mobilmenuens skjul-effekt slås fra på desktop */
+    clip-path: none;
+    visibility: visible;
+    transition: none;
+  }
+
+  .nav-links li,
+  .some {
+    opacity: 1;
+    transform: none;
+  }
+
+  .nav-links {
+    flex-direction: row;
+    align-items: center;
+    font-size: var(--menu);
+    font-weight: 400;
+    line-height: 1.7;
+    letter-spacing: var(--tracking);
+    gap: clamp(24px, 3vw, 44px); /* luft mellem links (Figmas 67px i mindre skala) */
+  }
+
+  .some {
+    justify-self: end; /* ikonerne skubbes helt ud til højre */
+  }
+
+  .some img {
+    width: clamp(40px, 3.6vw, 52px); /* Figmas 88px i mindre skala */
+  }
+
+  .intro {
+    padding-top: 16px;
+  }
+
+  /* Variant A: videoen ligger i samme grid som resten af siden (med padding).
+     max-height sørger for, at menu, H1 og en stor del af videoen kan ses
+     uden at scrolle. object-fit: cover skærer den lyse luft over/under væk */
+  .hero-video {
+    aspect-ratio: 1466 / 875;
+    max-height: calc(100svh - 300px);
+    min-height: 360px;
+  }
+
+  /* Tekst + cases: 4 kolonner. Teksten fylder første felt,
+     og "display: contents" lader billederne indgå i samme grid */
+  .cases {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    padding-top: 24px;
+  }
+
+  .cases-liste {
+    display: contents;
+  }
+
+  .ydelser {
+    display: flex;
+    gap: 83px;
+    padding-block: 60px;
+  }
+
+  .ydelser-liste {
+    flex: 0 0 auto; /* listen er lige så bred som den længste ydelse */
+  }
+
+  .ydelse-beskrivelse {
+    flex: 1;
+    margin-top: 0;
+    padding-inline: 0;
+  }
+
+  /* Footer: mails – logo – CVR på én linje */
+  .footer {
+    flex-direction: row;
+    justify-content: space-between;
+    min-height: 234px;
+    padding-block: 0 170px; /* plads til de svævende knapper (128px) */
+  }
+
+  .footer-mails {
+    align-self: center;
+  }
+
+  .footer-overskrift {
+    display: none; /* findes kun i mobildesignet */
+  }
+
+  .footer-logo {
+    width: 462px;
+  }
+
+  .kontakt-float {
+    gap: 71px;
+    bottom: 24px;
+  }
+
+  .kontakt-float img {
+    width: 128px;
+  }
+}
+
+
+/* =========================================================
+   VARIANT B (index-variant-b.html)
+   Videoen ligger som baggrund bag menu og H1 og fylder hele
+   første skærm. Slås til med <body class="hero-som-baggrund">.
+   ========================================================= */
+
+/* Intro fylder første skærm, så indholdet efter starter under videoen */
+.hero-som-baggrund .intro {
+  min-height: calc(100svh - var(--header-hoejde));
+}
+
+/* Videoen lægges helt op i toppen af siden, bag alt andet (z-index: -1) */
+.hero-som-baggrund .hero {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100svh;
+  margin: 0;
+}
+
+.hero-som-baggrund .hero-video {
+  height: 100%;
+  aspect-ratio: auto;
+  max-height: none;
+  min-height: 0;
+}
+
+
+/* Respektér brugere, der har slået animationer fra i systemet */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
