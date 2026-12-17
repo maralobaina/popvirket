@@ -5,10 +5,9 @@
    3. Hero-video (stop ved "reducér bevægelse")
    4. Menufarve over mørke områder
    5. Partnere (navnene skifter)
-   6. Blød scroll (Lenis)
-   7. Læs mere (Cases-siden, mobil)
-   8. Ydelsesmenu, der klapper sammen (Cases-siden, mobil)
-   9. Vælg ydelse fra adressen (Cases-siden)
+   6. Læs mere (Cases-siden, mobil)
+   7. Ydelsesvælger på mobil (Cases-siden)
+   8. Vælg ydelse fra adressen (Cases-siden)
    ========================================================= */
 
 
@@ -206,19 +205,7 @@ if (partnerSektion) {
 }
 
 
-/* ---------- 6. Blød scroll (Lenis) ---------- */
-// Lenis gør scroll med mus og trackpad blødere. På mobil bruges telefonens
-// egen scroll. Lenis slår selv effekten fra ved "reducér bevægelse".
-// anchors: true gør, at links til #id også glider blødt (fx "Spring til indhold").
-if (typeof Lenis !== "undefined") {
-  new Lenis({
-    autoRaf: true,
-    anchors: true
-  });
-}
-
-
-/* ---------- 7. Læs mere (Cases-siden, mobil) ---------- */
+/* ---------- 6. Læs mere (Cases-siden, mobil) ---------- */
 // Viser eller skjuler resten af teksten. Findes kun på Cases-siden,
 // så koden kører kun, hvis knappen er der.
 const laesMereKnap = document.querySelector(".laes-mere-knap");
@@ -250,54 +237,31 @@ if (laesMereKnap) {
 }
 
 
-/* ---------- 8. Ydelsesmenu, der klapper sammen (Cases-siden, mobil) ---------- */
-// Menuen er sticky. Når den sidder fast øverst, klapper den sammen til én knap,
-// så den ikke fylder hele skærmen. Knappen åbner listen igen.
-const ydelserMenu = document.querySelector(".ydelser-menu");
+/* ---------- 7. Ydelsesvælger på mobil (Cases-siden) ---------- */
+// Den pink knap åbner og lukker listen med ydelser.
+// Når man vælger en ydelse, skifter knappens tekst, og listen lukker.
+const ydelserVaelger = document.querySelector(".ydelser-vaelger");
 
-if (ydelserMenu) {
+if (ydelserVaelger) {
   const ydelserToggle = document.querySelector(".ydelser-toggle");
   const toggleTekst = document.querySelector(".ydelser-toggle-tekst");
 
-  function tjekYdelserMenu() {
-    // Kun på mobil og tablet. På desktop er menuen altid foldet ud
-    if (desktopSkaerm.matches) {
-      ydelserMenu.classList.remove("er-klappet", "er-aaben");
-      return;
-    }
-    // Menuen "sidder fast", når dens top er nået op til sin sticky-position
-    const stickyTop = parseFloat(getComputedStyle(ydelserMenu).top);
-    const sidderFast = ydelserMenu.getBoundingClientRect().top <= stickyTop + 1;
-
-    ydelserMenu.classList.toggle("er-klappet", sidderFast);
-    if (!sidderFast) {
-      ydelserMenu.classList.remove("er-aaben");
-      ydelserToggle.setAttribute("aria-expanded", "false");
-    }
-  }
-
-  // Toggle-knappen åbner og lukker listen
   ydelserToggle.addEventListener("click", function () {
-    const erAaben = ydelserMenu.classList.toggle("er-aaben");
+    const erAaben = ydelserVaelger.classList.toggle("er-aaben");
     ydelserToggle.setAttribute("aria-expanded", erAaben);
   });
 
-  // Når man vælger en ydelse, skifter knappens tekst, og listen lukker igen
   ydelsesKnapper.forEach(function (knap) {
     knap.addEventListener("click", function () {
       toggleTekst.textContent = knap.textContent.trim();
-      ydelserMenu.classList.remove("er-aaben");
+      ydelserVaelger.classList.remove("er-aaben");
       ydelserToggle.setAttribute("aria-expanded", "false");
     });
   });
-
-  window.addEventListener("scroll", tjekYdelserMenu, { passive: true });
-  window.addEventListener("resize", tjekYdelserMenu);
-  tjekYdelserMenu();
 }
 
 
-/* ---------- 9. Vælg ydelse fra adressen (Cases-siden) ---------- */
+/* ---------- 8. Vælg ydelse fra adressen (Cases-siden) ---------- */
 // Kommer man fra forsiden via "Læs mere", står den valgte ydelse i adressen,
 // fx cases.html?ydelse=events. Så "klikker" vi på den knap, så siden starter
 // på den rigtige ydelse. Står der ingen ydelse, sker der ingenting.

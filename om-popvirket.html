@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Om Popvirket – Popvirket</title>
+  <meta name="description" content="Vi er kreative projektledere for popkulturen. Vi bygger artister, festivaler og brands, fra idé til scene.">
+
+  <!-- Skrifttype: Geist fra Google Fonts (400 = brødtekst, 500 = overskrifter, 600 = ydelser) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer: scriptet køres først, når HTML'en er læst færdig -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Genvej for tastaturbrugere: hop direkte forbi menuen -->
+  <a class="spring-over" href="#indhold">Spring til indhold</a>
+
+  <!-- ========== 1. MENU ========== -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="img/ikoner/pink.png" alt="Popvirket – til forsiden" width="233" height="180">
+    </a>
+
+    <!-- Burgerknap: vises kun på mobil. aria-expanded opdateres af main.js -->
+    <button class="menu-knap" type="button" aria-expanded="false" aria-controls="hovedmenu" aria-label="Åbn menu">
+      <span class="menu-knap-streg"></span>
+      <span class="menu-knap-streg"></span>
+      <span class="menu-knap-streg"></span>
+    </button>
+
+    <nav id="hovedmenu" class="nav" aria-label="Hovedmenu">
+      <ul class="nav-links">
+        <li><a href="cases.html">Cases</a></li>
+        <li><a href="om-popvirket.html" aria-current="page">Om Popvirket</a></li>
+        <li><a href="kontakt.html">Kontakt os</a></li>
+        <!-- Sprogvalg: kun visuelt for nu (gør ingenting endnu) -->
+        <li class="sprog">
+          <button type="button" class="sprog-knap" aria-pressed="true" lang="da">DK</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" class="sprog-knap" aria-pressed="false" lang="en">EN</button>
+        </li>
+      </ul>
+
+      <!-- PLADSHOLDER: href="#" skal erstattes med Popvirkets rigtige profil-links -->
+      <ul class="some">
+        <li><a href="#" aria-label="Popvirket på LinkedIn"><img src="img/ikoner/linkedin.webp" alt="" width="88" height="86"></a></li>
+        <li><a href="#" aria-label="Popvirket på Instagram"><img src="img/ikoner/instagram.webp" alt="" width="88" height="86"></a></li>
+        <li><a href="#" aria-label="Popvirket på TikTok"><img src="img/ikoner/tiktok.webp" alt="" width="88" height="86"></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- class="om-side": bruges i CSS'en til det, der kun gælder for Om Popvirket -->
+  <main id="indhold" class="om-side">
+
+    <!-- ========== OM POPVIRKET ==========
+         Siden følger et fast grid: venstre kolonne har små overskrifter
+         (samme stil som "Skriv til os på"), højre kolonne har indholdet -->
+    <section class="om" aria-labelledby="om-titel">
+      <h1 id="om-titel" class="om-label">Om Popvirket</h1>
+
+      <div class="om-indhold">
+        <h2 class="om-lead">Vi er fans først og projektledere bagefter.</h2>
+        <p class="om-underoverskrift">Popvirket er bygget på kærlighed til popkulturen. Vi kender den fra salen, fra scenen og fra backstage.</p>
+        <p class="om-tekst">Popvirket er startet af Ema og Thomas, og vi startede som publikum. Vi har stået forrest til koncerterne, kendt teksterne udenad og fulgt med i alt, hvad der sker i popmusikken. I dag står vi også på scenen som værter, på TikTok, Instagram og til events, hvor vi deler den viden med et publikum, der elsker popkultur lige så meget som os.</p>
+        <p class="om-tekst">Men det meste af vores arbejde foregår backstage. Det er her, vi hjælper artister, pladeselskaber, festivaler og brands med at skabe det, publikum oplever, fra den første idé til det færdige resultat. Fordi vi selv har stået alle tre steder, ved vi, hvad der rammer publikum, hvad der virker på scenen, og hvad der skal til bag kulisserne for at få det hele til at hænge sammen.</p>
+        <p class="om-tekst">Det er derfor, vi kalder os kreative projektledere for popkulturen.</p>
+      </div>
+    </section>
+
+    <!-- ========== EMA OG THOMAS ==========
+         Samme opbygning til begge: case-kort (billede, billede 2 ved hover,
+         navn og rolle) og en "Læs mere"-boks (details) med præsentationen -->
+    <section class="om om-team-sektion" aria-labelledby="team-titel">
+      <h2 id="team-titel" class="om-label">Ema og Thomas</h2>
+
+      <div class="om-team">
+        <article class="om-person">
+          <div class="case om-kort">
+            <figure>
+              <img class="om-billede" src="img/ema.webp" alt="Ema sidder på hug foran en hvid baggrund med sit navn skrevet i rhinsten" width="1050" height="1400" loading="lazy">
+              <img class="case-billede-2" src="img/ema-2.webp" alt="" width="1120" height="1400" loading="lazy">
+              <figcaption>
+                <span class="case-navn">Ema</span>
+                <span class="case-ydelse">Direktør og medstifter</span>
+              </figcaption>
+            </figure>
+          </div>
+          <!-- details/summary: HTML'ens egen fold-ud-boks. Teksten er skjult,
+               indtil man klikker på "Læs mere". Ingen JavaScript.
+               PLADSHOLDER: den personlige detalje i kantede parenteser skal udfyldes -->
+          <details class="om-mere">
+            <summary>Læs mere om Ema</summary>
+            <p class="om-person-tekst">Ema er den ene halvdel af Popvirket og står både på scenen og backstage. Hun er med fra den første idé til det færdige projekt og sørger for, at det kreative og det praktiske går hånd i hånd. [Tilføj en personlig detalje, fx hvad hun er særligt god til, eller hvilken artist hun altid vender tilbage til.]</p>
+          </details>
+        </article>
+        <article class="om-person">
+          <div class="case om-kort">
+            <figure>
+              <img class="om-billede" src="img/thomas.webp" alt="Thomas står og smiler foran en hvid baggrund" width="976" height="1362" loading="lazy">
+              <img class="case-billede-2" src="img/thomas-2.webp" alt="" width="1120" height="1400" loading="lazy">
+              <figcaption>
+                <span class="case-navn">Thomas</span>
+                <span class="case-ydelse">Direktør og medstifter</span>
+              </figcaption>
+            </figure>
+          </div>
+          <!-- details/summary: HTML'ens egen fold-ud-boks. Teksten er skjult,
+               indtil man klikker på "Læs mere". Ingen JavaScript.
+               PLADSHOLDER: den personlige detalje i kantede parenteser skal udfyldes -->
+          <details class="om-mere">
+            <summary>Læs mere om Thomas</summary>
+            <p class="om-person-tekst">Thomas er den anden halvdel af Popvirket og står både på scenen og backstage. Han kender musikbranchen indefra og sørger for, at projekterne rammer både artisten og publikum. [Tilføj en personlig detalje, fx hvad han er særligt god til, eller hvilken artist han altid vender tilbage til.]</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== KONTAKT ========== -->
+    <section class="kontakt-sektion" aria-labelledby="kontakt-titel">
+      <h2 id="kontakt-titel" class="kontakt-overskrift">Skriv til os på</h2>
+      <ul class="kontakt-mails">
+        <li><a href="mailto:info@popvirket.dk">info@popvirket.dk</a></li>
+        <li><a href="mailto:ema@popvirket.dk">ema@popvirket.dk</a></li>
+        <li><a href="mailto:thomas@popvirket.dk">thomas@popvirket.dk</a></li>
+      </ul>
+
+      <p class="kontakt-undertitel">Eller her</p>
+
+      <!-- PLADSHOLDER: Formularen sender ikke noget endnu. Den skal kobles til en
+           formular-tjeneste (action="..."), når kontaktsiden laves.
+           Felternes navne står ikke i Figma – tjek dem. Labels er skjult visuelt,
+           så designet ser ud som i Figma, men skærmlæsere kan stadig læse dem. -->
+      <form class="kontakt-formular" action="#" method="post">
+        <label class="visuelt-skjult" for="kontakt-navn">Navn</label>
+        <input type="text" id="kontakt-navn" name="navn" autocomplete="name">
+
+        <label class="visuelt-skjult" for="kontakt-mail">E-mail</label>
+        <input type="email" id="kontakt-mail" name="email" autocomplete="email">
+
+        <label class="visuelt-skjult" for="kontakt-telefon">Telefon</label>
+        <input type="tel" id="kontakt-telefon" name="telefon" autocomplete="tel">
+
+        <label class="visuelt-skjult" for="kontakt-besked">Besked</label>
+        <textarea id="kontakt-besked" name="besked" rows="8"></textarea>
+
+        <!-- PLADSHOLDER: Send-knappen findes ikke i Figma, men en formular skal have en -->
+        <button type="submit" class="kontakt-knap">Send</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ========== 8. FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-mails">
+      <!-- Overskriften vises kun på mobil (som i Figma-mobildesignet) -->
+      <p class="footer-overskrift">Skriv til os på</p>
+      <ul>
+        <li><a href="mailto:info@popvirket.dk">info@popvirket.dk</a></li>
+        <li><a href="mailto:ema@popvirket.dk">ema@popvirket.dk</a></li>
+        <li><a href="mailto:thomas@popvirket.dk">thomas@popvirket.dk</a></li>
+      </ul>
+    </div>
+
+    <img class="footer-logo" src="img/popvirket_tekst_rhinesten.webp" alt="Popvirket" loading="lazy" width="462" height="270">
+
+    <p class="footer-cvr">CVR 46054547</p>
+  </footer>
+
+  <!-- ========== 9. SVÆVENDE KONTAKTKNAPPER ========== -->
+  <div class="kontakt-float">
+    <!-- PLADSHOLDER: telefonnummeret mangler – udskift +4500000000 -->
+    <a href="tel:+4500000000" aria-label="Ring til Popvirket">
+      <img src="img/ikoner/telefon.webp" alt="" width="128" height="125">
+    </a>
+    <a href="mailto:info@popvirket.dk" aria-label="Skriv en mail til Popvirket">
+      <img src="img/ikoner/brev.webp" alt="" width="128" height="125">
+    </a>
+  </div>
+
+</body>
+</html>

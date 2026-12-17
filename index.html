@@ -11,11 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Lenis: et lille bibliotek, der giver blød scroll (ikke et framework) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.css">
   <link rel="stylesheet" href="css/style.css">
-  <!-- defer: scripts køres først, når HTML'en er læst færdig, og i den rækkefølge de står -->
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js" defer></script>
+  <!-- defer: scriptet køres først, når HTML'en er læst færdig -->
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -207,8 +204,14 @@
     <!-- ========== 7. SHOWREEL: CLUB ERICKA ========== -->
     <section class="showreel" aria-labelledby="showreel-titel">
       <h2 id="showreel-titel" class="visuelt-skjult">Showreel: Club Ericka</h2>
-      <!-- PLADSHOLDER: Udskift denne div med Wistia-embed-koden -->
-      <div class="showreel-pladsholder" data-moerk></div>
+      <!-- Wistia-video. De to scripts henter Wistias afspiller.
+           aspect er videoens format (bredde / højde), så afspilleren selv
+           får den rigtige højde på både desktop og mobil -->
+      <div class="showreel-video" data-moerk>
+        <script src="https://fast.wistia.com/player.js" async></script>
+        <script src="https://fast.wistia.com/embed/1cicd8besc.js" async type="module"></script>
+        <wistia-player media-id="1cicd8besc" aspect="1.7142857142857142"></wistia-player>
+      </div>
     </section>
 
   </main>

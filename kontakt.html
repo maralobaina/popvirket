@@ -1,66 +1,129 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="da">
-  <head>
-    <meta charset="UTF-8" />
-    <!-- Gør siden responsiv på mobil -->
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Popvirket – Kreative projektledere for popkulturen</title>
-    <meta
-      name="description"
-      content="Popvirket er kreative projektledere for popkulturen. Vi bygger artister, festivaler og brands."
-    />
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <!-- HEADER: fast menu øverst på alle sider -->
-    <header class="site-header">
-      <a href="index.html" class="logo">
-        <img src="img/popvirket-logo.svg" alt="Popvirket logo" />
-      </a>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt os – Popvirket</title>
+  <meta name="description" content="Vi er kreative projektledere for popkulturen. Vi bygger artister, festivaler og brands, fra idé til scene.">
 
-      <!-- Knap til mobilmenu -->
-      <button class="menu-toggle" aria-label="Åbn menu" aria-expanded="false">
-        Menu
-      </button>
+  <!-- Skrifttype: Geist fra Google Fonts (400 = brødtekst, 500 = overskrifter, 600 = ydelser) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 
-      <nav class="main-nav">
-        <ul>
-          <li><a href="index.html">Forside</a></li>
-          <li><a href="cases.html">Cases</a></li>
-          <li><a href="om.html">Om Popvirket</a></li>
-          <li><a href="kontakt.html" class="btn-kontakt">Kontakt</a></li>
-        </ul>
-      </nav>
-    </header>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer: scriptet køres først, når HTML'en er læst færdig -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
 
-    <main>
-      <main>
-        <h1>Kontakt</h1>
-        <!-- Mail og telefon øverst, så de er lette at finde på mobil -->
-        <section class="kontakt-info"></section>
-        <section class="kontakt-formular"></section>
-      </main>
-    </main>
+  <!-- Genvej for tastaturbrugere: hop direkte forbi menuen -->
+  <a class="spring-over" href="#indhold">Spring til indhold</a>
 
-    <!-- FOOTER: kontakt og sociale medier på alle sider -->
-    <footer class="site-footer">
-      <p><a href="mailto:[mail]">[mail]</a></p>
-      <p><a href="tel:[telefon]">[telefon]</a></p>
-      <ul class="some">
-        <li>
-          <a href="[instagram-link]" target="_blank" rel="noopener"
-            >Instagram</a
-          >
-        </li>
-        <li>
-          <a href="[tiktok-link]" target="_blank" rel="noopener">TikTok</a>
-        </li>
-        <li>
-          <a href="[linkedin-link]" target="_blank" rel="noopener">LinkedIn</a>
+  <!-- ========== 1. MENU ========== -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="img/ikoner/pink.png" alt="Popvirket – til forsiden" width="233" height="180">
+    </a>
+
+    <!-- Burgerknap: vises kun på mobil. aria-expanded opdateres af main.js -->
+    <button class="menu-knap" type="button" aria-expanded="false" aria-controls="hovedmenu" aria-label="Åbn menu">
+      <span class="menu-knap-streg"></span>
+      <span class="menu-knap-streg"></span>
+      <span class="menu-knap-streg"></span>
+    </button>
+
+    <nav id="hovedmenu" class="nav" aria-label="Hovedmenu">
+      <ul class="nav-links">
+        <li><a href="cases.html">Cases</a></li>
+        <li><a href="om-popvirket.html">Om Popvirket</a></li>
+        <li><a href="kontakt.html" aria-current="page">Kontakt os</a></li>
+        <!-- Sprogvalg: kun visuelt for nu (gør ingenting endnu) -->
+        <li class="sprog">
+          <button type="button" class="sprog-knap" aria-pressed="true" lang="da">DK</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" class="sprog-knap" aria-pressed="false" lang="en">EN</button>
         </li>
       </ul>
-    </footer>
 
-    <script src="js/main.js"></script>
-  </body>
+      <!-- PLADSHOLDER: href="#" skal erstattes med Popvirkets rigtige profil-links -->
+      <ul class="some">
+        <li><a href="#" aria-label="Popvirket på LinkedIn"><img src="img/ikoner/linkedin.webp" alt="" width="88" height="86"></a></li>
+        <li><a href="#" aria-label="Popvirket på Instagram"><img src="img/ikoner/instagram.webp" alt="" width="88" height="86"></a></li>
+        <li><a href="#" aria-label="Popvirket på TikTok"><img src="img/ikoner/tiktok.webp" alt="" width="88" height="86"></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- class="kontakt-side": bruges i CSS'en til det, der kun gælder for Kontakt-siden.
+       Kontaktsektionen er præcis den samme som på de andre sider.
+       Kun layoutet er anderledes (se CSS under KONTAKT) -->
+  <main id="indhold" class="kontakt-side">
+
+    <h1 class="kontakt-titel">Kontakt os</h1>
+
+    <!-- ========== KONTAKT ========== -->
+    <section class="kontakt-sektion" aria-labelledby="kontakt-titel">
+      <h2 id="kontakt-titel" class="kontakt-overskrift">Skriv til os på</h2>
+      <ul class="kontakt-mails">
+        <li><a href="mailto:info@popvirket.dk">info@popvirket.dk</a></li>
+        <li><a href="mailto:ema@popvirket.dk">ema@popvirket.dk</a></li>
+        <li><a href="mailto:thomas@popvirket.dk">thomas@popvirket.dk</a></li>
+      </ul>
+
+      <p class="kontakt-undertitel">Eller her</p>
+
+      <!-- PLADSHOLDER: Formularen sender ikke noget endnu. Den skal kobles til en
+           formular-tjeneste (action="..."), når kontaktsiden laves.
+           Felternes navne står ikke i Figma – tjek dem. Labels er skjult visuelt,
+           så designet ser ud som i Figma, men skærmlæsere kan stadig læse dem. -->
+      <form class="kontakt-formular" action="#" method="post">
+        <label class="visuelt-skjult" for="kontakt-navn">Navn</label>
+        <input type="text" id="kontakt-navn" name="navn" autocomplete="name">
+
+        <label class="visuelt-skjult" for="kontakt-mail">E-mail</label>
+        <input type="email" id="kontakt-mail" name="email" autocomplete="email">
+
+        <label class="visuelt-skjult" for="kontakt-telefon">Telefon</label>
+        <input type="tel" id="kontakt-telefon" name="telefon" autocomplete="tel">
+
+        <label class="visuelt-skjult" for="kontakt-besked">Besked</label>
+        <textarea id="kontakt-besked" name="besked" rows="8"></textarea>
+
+        <!-- PLADSHOLDER: Send-knappen findes ikke i Figma, men en formular skal have en -->
+        <button type="submit" class="kontakt-knap">Send</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ========== 8. FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-mails">
+      <!-- Overskriften vises kun på mobil (som i Figma-mobildesignet) -->
+      <p class="footer-overskrift">Skriv til os på</p>
+      <ul>
+        <li><a href="mailto:info@popvirket.dk">info@popvirket.dk</a></li>
+        <li><a href="mailto:ema@popvirket.dk">ema@popvirket.dk</a></li>
+        <li><a href="mailto:thomas@popvirket.dk">thomas@popvirket.dk</a></li>
+      </ul>
+    </div>
+
+    <img class="footer-logo" src="img/popvirket_tekst_rhinesten.webp" alt="Popvirket" loading="lazy" width="462" height="270">
+
+    <p class="footer-cvr">CVR 46054547</p>
+  </footer>
+
+  <!-- ========== 9. SVÆVENDE KONTAKTKNAPPER ========== -->
+  <div class="kontakt-float">
+    <!-- PLADSHOLDER: telefonnummeret mangler – udskift +4500000000 -->
+    <a href="tel:+4500000000" aria-label="Ring til Popvirket">
+      <img src="img/ikoner/telefon.webp" alt="" width="128" height="125">
+    </a>
+    <a href="mailto:info@popvirket.dk" aria-label="Skriv en mail til Popvirket">
+      <img src="img/ikoner/brev.webp" alt="" width="128" height="125">
+    </a>
+  </div>
+
+</body>
 </html>

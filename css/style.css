@@ -34,7 +34,7 @@
   /* Afstand fra skærmkant til indhold */
   --kant: 22px;
   --max-bredde: 1512px;
-  --header-hoejde: 67px; /* bruges af variant B */
+  --header-hoejde: 67px; /* topmenuens højde (bruges af ydelsesmenuen på Cases-siden) */
 }
 
 
@@ -49,6 +49,16 @@
    under den faste menu i stedet for bag den */
 html {
   scroll-padding-top: 100px;
+  /* Blød scroll, når siden hopper til et sted, fx "Spring til indhold"
+     eller et link til #ydelser. Almindelig scroll er browserens egen */
+  scroll-behavior: smooth;
+}
+
+/* Mindre bevægelse: siden hopper direkte i stedet for at glide */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -408,7 +418,8 @@ h1 {
   text-align: right;
   /* MOBIL (standard): et ekstra mørkt tint bag teksten, så navnet altid kan læses.
      Gradienten går fra mørk i bunden til gennemsigtig opad */
-  background: linear-gradient(to top, rgba(26, 28, 32, 0.55), rgba(26, 28, 32, 0));
+  background: linear-gradient(to top, rgba(26, 28, 32, 0.75), rgba(26, 28, 32, 0));
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); /* skygge, så navnet kan læses på lyse billeder */
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
@@ -575,11 +586,19 @@ h1 {
   padding-bottom: 40px;
 }
 
-/* PLADSHOLDER: grå boks i Wistia-videoens størrelse */
-.showreel-pladsholder {
+/* Wistia-videoen fylder hele bredden. Højden styrer Wistia selv ud fra
+   videoens format, så den passer på både desktop og mobil */
+.showreel-video wistia-player {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  background-color: var(--lightblack);
+}
+
+/* Fra Wistias embed-kode: mens afspilleren indlæses, vises et sløret
+   forhåndsbillede i samme format (padding-top 58.33% = 7:12 = videoens højde) */
+wistia-player[media-id="1cicd8besc"]:not(:defined) {
+  background: center / contain no-repeat url("https://fast.wistia.com/embed/medias/1cicd8besc/swatch");
+  filter: blur(5px);
+  padding-top: 58.33%;
 }
 
 
@@ -671,10 +690,6 @@ h1 {
 
   .ydelse {
     padding: 14px 18px;
-  }
-
-  .showreel-pladsholder {
-    aspect-ratio: 1466 / 750; /* Figma-målene på desktop */
   }
 
   .kontakt-float img {
@@ -825,36 +840,6 @@ h1 {
 }
 
 
-/* =========================================================
-   VARIANT B (index-variant-b.html)
-   Videoen ligger som baggrund bag menu og H1 og fylder hele
-   første skærm. Slås til med <body class="hero-som-baggrund">.
-   ========================================================= */
-
-/* Intro fylder første skærm, så indholdet efter starter under videoen */
-.hero-som-baggrund .intro {
-  min-height: calc(100svh - var(--header-hoejde));
-}
-
-/* Videoen lægges helt op i toppen af siden, bag alt andet (z-index: -1) */
-.hero-som-baggrund .hero {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100svh;
-  margin: 0;
-}
-
-.hero-som-baggrund .hero-video {
-  height: 100%;
-  aspect-ratio: auto;
-  max-height: none;
-  min-height: 0;
-}
-
-
 /* ===== CASES-SIDEN ===== */
 /* Genbruger .ydelser, .ydelse, .ydelse-beskrivelse, .cases-liste og .case
    fra forsiden. Her står kun det, der er nyt eller anderledes på Cases-siden. */
@@ -865,23 +850,35 @@ h1 {
 }
 
 .cases-titel {
-  margin-bottom: 24px;
+  margin-bottom: 0;
 }
 
 /* --- Ydelsesmenuen (titel + knapper) ---
-   sticky: menuen bliver hængende under den faste topmenu, når man scroller.
-   Den har en baggrund, så cases ikke skinner igennem på mobil */
+   MOBIL: Titlen står øverst som normalt. Under den ligger "vælgeren": en pink
+   knap med den valgte ydelse, som sidder fast i toppen, når man scroller.
+   Listen åbner som en dropdown OVEN PÅ indholdet, så siden ikke rykker sig. */
+
+/* display: contents gør, at boksen "forsvinder" på mobil. Så kan vælgeren
+   være sticky i hele sektionen og ikke kun inde i den lille boks */
 .ydelser-menu {
+  display: contents;
+}
+
+/* top: 0 + padding-top på topmenuens højde: den hvide baggrund dækker også
+   området bag den gennemsigtige topmenu, så der ikke er huller.
+   margin-inline negativ: baggrunden går helt ud til skærmens kanter */
+.ydelser-vaelger {
   position: sticky;
-  top: var(--header-hoejde);
+  top: 0;
   z-index: 30;
-  padding-bottom: 8px;
+  margin-inline: calc(var(--kant) * -1);
+  padding: var(--header-hoejde) var(--kant) 12px;
   background-color: var(--white);
 }
 
-/* Toggle-knappen er skjult, indtil menuen klapper sammen */
+/* Den pink knap. Samme udtryk som den valgte ydelse */
 .ydelser-toggle {
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
@@ -901,41 +898,31 @@ h1 {
   transition: transform 0.3s ease;
 }
 
-.ydelser-menu.er-aaben .ydelser-toggle-pil {
+.ydelser-vaelger.er-aaben .ydelser-toggle-pil {
   transform: rotate(180deg);
 }
 
-/* Listen kan folde sig blødt sammen: max-height går fra 500px til 0.
-   overflow: hidden skjuler det, der ikke er plads til */
-.ydelser-menu .ydelser-liste {
-  max-height: 500px;
-  overflow: hidden;
-  transition: max-height 0.4s ease;
+/* Listen ligger under knappen (position: absolute), så den ikke skubber
+   indholdet. Lukket: usynlig. Åben: toner blødt frem */
+.ydelser-vaelger .ydelser-liste {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 8px var(--kant) 16px;
+  background-color: var(--white);
+  border-bottom: 2px solid var(--pink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s 0.3s;
 }
 
-/* MOBIL, sammenklappet (klassen sættes af main.js, når man scroller forbi):
-   titlen skjules, toggle-knappen vises, og listen folder sig sammen */
-.ydelser-menu.er-klappet .cases-titel {
-  display: none;
-}
-
-/* En hvid "skygge" opad dækker området bag den gennemsigtige topmenu,
-   så teksten ikke skinner igennem bag logoet, mens menuen sidder fast */
-.ydelser-menu.er-klappet {
-  box-shadow: 0 calc(var(--header-hoejde) * -1) 0 var(--white);
-}
-
-.ydelser-menu.er-klappet .ydelser-toggle {
-  display: flex;
-}
-
-.ydelser-menu.er-klappet .ydelser-liste {
-  max-height: 0;
-}
-
-/* ... men når man trykker på toggle-knappen, folder listen sig ud igen */
-.ydelser-menu.er-klappet.er-aaben .ydelser-liste {
-  max-height: 500px;
+.ydelser-vaelger.er-aaben .ydelser-liste {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .cases-side .cases-liste {
@@ -1156,13 +1143,35 @@ body:has(.kontakt-sektion) .footer-mails {
     padding-block: 40px 0;
   }
 
-  /* Venstre kolonne (titel + ydelser) fylder alle tre rækker og står fast,
-     mens højre side scroller forbi. Den klapper aldrig sammen på desktop */
+  /* Venstre kolonne (titel + ydelser) fylder alle tre rækker og står fast
+     (sticky), mens højre side scroller forbi */
   .ydelser-menu {
+    display: block;
     grid-area: menu;
+    position: sticky;
     top: calc(var(--header-hoejde) + 16px);
-    padding-bottom: 0;
+  }
+
+  /* På desktop er vælgeren bare en almindelig liste: ingen knap og ingen dropdown */
+  .ydelser-vaelger {
+    position: static;
+    margin-inline: 0;
+    padding: 0;
     background: none;
+  }
+
+  .ydelser-toggle {
+    display: none;
+  }
+
+  .ydelser-vaelger .ydelser-liste {
+    position: static;
+    padding: 0;
+    border: 0;
+    background: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
   }
 
   .cases-titel {
@@ -1214,6 +1223,294 @@ body:has(.kontakt-sektion) .footer-mails {
 
   body:has(.kontakt-sektion) .footer-mails {
     display: block;
+  }
+}
+
+
+/* ===== OM POPVIRKET ===== */
+/* Genbruger menu, footer, kontaktsektionen og case-kortet. Her står kun det nye.
+   Siden har to afsnit (.om): "Om Popvirket" og "Ema og Thomas". */
+
+/* --- Mobil: alt står under hinanden --- */
+.om {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 12px;
+}
+
+/* Afsnit nummer to (Ema og Thomas) får luft over sig */
+.om-team-sektion {
+  margin-top: 64px;
+}
+
+/* De små overskrifter: samme stil som "Skriv til os på" */
+.om-label {
+  font-size: var(--menu);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.om-indhold {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Teksten på siden er lidt mindre end brødteksten andre steder (16-20px),
+   så den ikke fylder for meget og er let at læse */
+.om-indhold p {
+  font-size: clamp(1rem, 0.9rem + 0.35vw, 1.25rem);
+  line-height: 1.6;
+}
+
+/* Statement: stor tekst, men mindre end H1 (32-44px).
+   h2 er som standard fed, så vægten sættes her */
+.om-lead {
+  font-size: clamp(2rem, 1.2rem + 2vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.om-underoverskrift {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.om-tekst,
+.om-person-tekst {
+  color: var(--lightblack);
+}
+
+/* Ema og Thomas: på mobil under hinanden */
+.om-team {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Præsentationen: billedkort og "Læs mere" under hinanden */
+.om-person {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Kvadratiske billeder som de andre case-kort. object-position flytter
+   udsnittet lidt op, så Thomas' hoved ikke bliver skåret af */
+.om .om-billede {
+  object-position: center 20%;
+}
+
+/* Kortene ligger ikke i en karrusel her, så de skal ikke strækkes som der */
+.om-kort {
+  flex: none;
+}
+
+/* Linjen under navnet (rolle), lidt mindre end navnet */
+.case-ydelse {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Præsentationsteksten er lidt mindre (16-18px) */
+.om-person-tekst {
+  margin-top: 12px;
+  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  line-height: 1.6;
+}
+
+/* "Læs mere om ..." (summary): ser ud som de andre "Læs mere"-links
+   og bliver pink ved hover. Browserens egen trekant fjernes */
+.om-mere summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--lightblack);
+  transition: color 0.3s ease;
+}
+
+.om-mere summary::-webkit-details-marker {
+  display: none;
+}
+
+.om-mere summary:hover {
+  color: var(--pink);
+}
+
+/* Lille pil efter teksten, der vender, når boksen er åben ([open]) */
+.om-mere summary::after {
+  content: "▾";
+  display: inline-block;
+  margin-left: 6px;
+  transition: transform 0.3s ease;
+}
+
+.om-mere[open] summary::after {
+  transform: rotate(180deg);
+}
+
+/* Teksten toner blødt frem, når boksen åbnes */
+.om-mere[open] .om-person-tekst {
+  animation: ton-frem 0.4s ease;
+}
+
+@keyframes ton-frem {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .om-mere[open] .om-person-tekst {
+    animation: none;
+  }
+}
+
+/* --- Desktop: et fast grid med to kolonner i begge afsnit.
+       Venstre (smal): den lille overskrift. Højre (bred): indholdet --- */
+@media (min-width: 1024px) {
+  /* Venstre kolonne har en fast, smal bredde, så teksten står tæt på titlen */
+  .om {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    column-gap: 48px;
+    align-items: start;
+    padding-top: 24px;
+  }
+
+  /* Mindre luft, så Ema og Thomas kan ses, når siden loader */
+  .om-team-sektion {
+    margin-top: 80px;
+  }
+
+  .om-label {
+    font-size: 1.5rem;
+  }
+
+  /* Teksten bliver ikke for bred, så den er let at læse */
+  .om-indhold {
+    max-width: 48em;
+  }
+
+  /* Ema og Thomas side om side i højre kolonne, højst 760px tilsammen */
+  .om-team {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 760px;
+  }
+}
+
+
+/* ===== KONTAKT ===== */
+/* Siden genbruger kontaktsektionen fra de andre sider uden at ændre HTML'en.
+   Her står kun layoutet, som er anderledes på Kontakt-siden. */
+
+/* --- Mobil: titel, mails og formular under hinanden --- */
+.kontakt-side {
+  padding-top: 12px;
+}
+
+.kontakt-side .kontakt-sektion {
+  padding-top: 24px;
+}
+
+/* "Skriv til os på" og "Eller her" vises ikke på denne side (som i Figma),
+   da sidens titel allerede siger det. De skjules kun visuelt,
+   så skærmlæsere stadig kan læse dem (samme som .visuelt-skjult) */
+.kontakt-side .kontakt-overskrift,
+.kontakt-side .kontakt-undertitel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.kontakt-side .kontakt-mails {
+  margin-top: 0;
+}
+
+/* Formularen fylder hele bredden på denne side */
+.kontakt-side .kontakt-formular {
+  max-width: none;
+  margin-top: 24px;
+}
+
+/* --- Fra tablet (768px): to kolonner. Titel og mails til venstre,
+       formularen til højre, så hele bredden bruges --- */
+@media (min-width: 768px) {
+
+  /* main bliver et grid, og display: contents på sektionen gør, at dens
+     børn (mails og formular) placeres direkte i main's grid */
+  .kontakt-side {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-areas:
+      "titel  formular"
+      "mails  formular";
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(40px, 6vw, 96px);
+    row-gap: 32px;
+    align-items: start;
+    padding-top: clamp(40px, 5vw, 80px);
+    padding-bottom: 60px;
+  }
+
+  .kontakt-side .kontakt-sektion {
+    display: contents;
+  }
+
+  .kontakt-titel {
+    grid-area: titel;
+  }
+
+  /* Mails i stor, sort skrift som i Figma. clamp gør dem mindre på tablet */
+  .kontakt-side .kontakt-mails {
+    grid-area: mails;
+    gap: 16px;
+    font-size: clamp(1.25rem, 0.5rem + 1.7vw, 2.25rem);
+  }
+
+  .kontakt-side .kontakt-mails a {
+    color: var(--black);
+  }
+
+  .kontakt-side .kontakt-mails a:hover {
+    color: var(--pink);
+  }
+
+  /* Formularen: navn og e-mail side om side, resten i fuld bredde.
+     grid-column: 1 / -1 betyder "fra første til sidste kolonne" */
+  .kontakt-side .kontakt-formular {
+    grid-area: formular;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+    margin-top: 0;
+  }
+
+  .kontakt-side .kontakt-formular input {
+    padding-block: 18px;
+  }
+
+  .kontakt-side #kontakt-telefon,
+  .kontakt-side .kontakt-formular textarea,
+  .kontakt-side .kontakt-knap {
+    grid-column: 1 / -1;
+  }
+
+  .kontakt-side .kontakt-formular textarea {
+    min-height: 320px;
+  }
+
+  .kontakt-side .kontakt-knap {
+    justify-self: start;
   }
 }
 
