@@ -1,0 +1,25 @@
+/* Farver og fonte fra designguiden */
+:root {
+  --pink: [farvekode 1];
+  --sort: [farvekode 2];
+  --font-overskrift: [font];
+  --font-tekst: [font];
+}
+
+/* Grundlæggende nulstilling */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+/* Mobile-first: styling til mobil først, større skærme længere nede */
+
+@media (min-width: 768px) {
+  /* Tablet og desktop */
+}
