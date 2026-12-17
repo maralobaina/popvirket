@@ -38,12 +38,6 @@
         <li><a href="cases.html">Cases</a></li>
         <li><a href="om-popvirket.html">Om Popvirket</a></li>
         <li><a href="kontakt.html" aria-current="page">Kontakt os</a></li>
-        <!-- Sprogvalg: kun visuelt for nu (gør ingenting endnu) -->
-        <li class="sprog">
-          <button type="button" class="sprog-knap" aria-pressed="true" lang="da">DK</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" class="sprog-knap" aria-pressed="false" lang="en">EN</button>
-        </li>
       </ul>
 
       <!-- PLADSHOLDER: href="#" skal erstattes med Popvirkets rigtige profil-links -->
@@ -60,7 +54,16 @@
        Kun layoutet er anderledes (se CSS under KONTAKT) -->
   <main id="indhold" class="kontakt-side">
 
-    <h1 class="kontakt-titel">Kontakt os</h1>
+    <!-- ========== BRØDKRUMMESTI ==========
+         Samme som på case-siderne: viser, hvor man er, og linker til forsiden -->
+    <nav class="broedkrummer" aria-label="Brødkrummesti">
+      <ol>
+        <li><a href="index.html">Forside</a></li>
+        <li aria-current="page">Kontakt os</li>
+      </ol>
+    </nav>
+
+    <h1 class="kontakt-titel om-label">Kontakt os</h1>
 
     <!-- ========== KONTAKT ========== -->
     <section class="kontakt-sektion" aria-labelledby="kontakt-titel">

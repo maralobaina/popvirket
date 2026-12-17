@@ -124,7 +124,7 @@ if (heroVideo && reducerBevaegelse) {
 // ligger lige bag det. Har elementet bagved (eller en forælder) attributten
 // data-moerk, får menupunktet klassen .er-moerk, og CSS'en gør teksten lys.
 const header = document.querySelector(".header");
-const menuPunkter = document.querySelectorAll(".nav-links a, .sprog, .menu-knap");
+const menuPunkter = document.querySelectorAll(".nav-links a, .menu-knap");
 
 function tjekBaggrund() {
   menuPunkter.forEach(function (punkt) {
@@ -256,6 +256,13 @@ if (ydelserVaelger) {
       toggleTekst.textContent = knap.textContent.trim();
       ydelserVaelger.classList.remove("er-aaben");
       ydelserToggle.setAttribute("aria-expanded", "false");
+
+      // Kun på mobil (hvor den pink knap vises): scroll op til introteksten
+      // for den valgte ydelse, så man kan se, at indholdet har skiftet.
+      // scroll-margin-top i CSS'en sørger for, at den lander under knappen
+      if (window.matchMedia("(max-width: 1023px)").matches) {
+        document.querySelector(".ydelse-beskrivelse").scrollIntoView();
+      }
     });
   });
 }

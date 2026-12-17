@@ -18,14 +18,23 @@
   /* Skrifttype */
   --font: "Geist", Arial, sans-serif;
 
-  /* Skriftstørrelser: clamp(mindst, flydende, størst)
-     Den største værdi er desktop-størrelsen fra Figma */
-  --h1: clamp(2rem, 3.8vw, 3.75rem);                    /* 32px → 60px (mindre end Figmas 100px) */
-  --h3: clamp(1.25rem, 1rem + 1.2vw, 2.25rem);          /* 20px → 36px (mindre end Figmas 44.5px) */
-  --brod: clamp(1.0625rem, 0.9rem + 0.6vw, 1.5625rem);  /* 17px → 25px */
-  --menu: clamp(1rem, 0.9rem + 0.25vw, 1.125rem);       /* 16px → 18px (mindre end Figmas 22px) */
+  /* Tekststørrelser (som text styles i Figma). Bruges på alle sider.
+     clamp(mindst, flydende, størst): mobil → desktop. Udgangspunkt: Om Popvirket */
+  --tekst-h1: clamp(2rem, 1.2rem + 2vw, 2.75rem);       /* 32px → 44px: sidetitler og store statements */
+  --tekst-h2: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);      /* 24px → 32px: store tekster i sektioner */
+  --tekst-h3: clamp(1.25rem, 1rem + 0.6vw, 1.5rem);     /* 20px → 24px: små overskrifter, ydelser, navne */
+  --tekst-brod: clamp(1rem, 0.9rem + 0.35vw, 1.25rem);  /* 16px → 20px: brødtekst */
+  --tekst-lille: clamp(0.875rem, 0.85rem + 0.15vw, 1rem); /* 14px → 16px: roller o.l. */
+
+  /* Linjehøjder og afstand under overskrifter, ens på alle sider */
+  --linje-overskrift: 1.2;
+  --linje-tekst: 1.6;
+  --afstand-overskrift: 24px;
+  --afstand-top: 12px; /* afstand fra topmenuen til sidens titel – ens på alle sider */
+
+  /* Menu og footer har deres egne størrelser (uændret) */
+  --menu: clamp(1rem, 0.9rem + 0.25vw, 1.125rem);       /* 16px → 18px */
   --footer: clamp(1rem, 0.95rem + 0.15vw, 1.125rem);    /* 16px → 18px */
-  --ydelse: clamp(1.25rem, 1rem + 0.75vw, 1.6875rem);   /* 20px → 27px (mindre end Figmas 31px) */
 
   /* Figma angiver letter-spacing som -1.9 %. Det svarer til -0.019em
      (fx -0.475px ved 25px), så det skalerer med skriftstørrelsen */
@@ -66,8 +75,49 @@ body {
   background-color: var(--white);
   color: var(--black);
   font-family: var(--font);
-  font-size: var(--brod);
-  line-height: 1.7;
+  font-size: var(--tekst-brod);
+  line-height: var(--linje-tekst);
+  letter-spacing: var(--tracking);
+}
+
+/* Overskrifterne får deres størrelse ét sted, så alle sider er ens */
+h1,
+h2,
+h3 {
+  font-weight: 500;
+  line-height: var(--linje-overskrift);
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: var(--tekst-h1);
+}
+
+h2 {
+  font-size: var(--tekst-h2);
+}
+
+h3 {
+  font-size: var(--tekst-h3);
+}
+
+/* Små overskrifter med store bogstaver ("OM POPVIRKET", "SKRIV TIL OS PÅ").
+   Bruges også som sidetitel på Cases, Om Popvirket og Kontakt. Samme stil på alle sider */
+.om-label,
+.kontakt-overskrift {
+  font-size: var(--tekst-h3);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+/* Underoverskrifter (fed brødtekst), fx på Cases- og Om-siden.
+   Nogle er h2 i HTML'en, men ser ud som en underoverskrift */
+.cases-intro,
+.om-underoverskrift {
+  font-size: var(--tekst-brod);
+  font-weight: 600;
+  line-height: 1.4;
   letter-spacing: var(--tracking);
 }
 
@@ -260,24 +310,12 @@ body.menu-aaben {
 
 /* Hover: selve teksten toner blødt over i pink (transition på farven) */
 .nav-links,
-.nav-links a,
-.sprog-knap {
+.nav-links a {
   transition: color 0.3s ease;
 }
 
-.nav-links a:hover,
-.sprog-knap:hover {
+.nav-links a:hover {
   color: var(--pink);
-}
-
-.sprog {
-  display: flex;
-  gap: 6px;
-}
-
-/* Det valgte sprog står i sort, det andet i grå */
-.sprog-knap[aria-pressed="false"] {
-  color: var(--lightblack);
 }
 
 .some {
@@ -298,17 +336,11 @@ body.menu-aaben {
 /* Læsbarhed: når et menupunkt ligger over et mørkt område (data-moerk i HTML),
    giver main.js punktet klassen .er-moerk, og teksten skifter til lys.
    Hover er stadig pink. Gælder ikke, når mobilmenuen er åben (den er hvid) */
-.nav:not(.er-aaben) .er-moerk,
-.nav:not(.er-aaben) .er-moerk .sprog-knap {
+.nav:not(.er-aaben) .er-moerk {
   color: var(--white);
 }
 
-.nav:not(.er-aaben) .er-moerk .sprog-knap[aria-pressed="false"] {
-  color: rgba(246, 246, 246, 0.7);
-}
-
-.nav:not(.er-aaben) a.er-moerk:hover,
-.nav:not(.er-aaben) .er-moerk .sprog-knap:hover {
+.nav:not(.er-aaben) a.er-moerk:hover {
   color: var(--pink);
 }
 
@@ -319,19 +351,15 @@ body.menu-aaben {
 
 /* ---------- 4. Overskrift og hero ---------- */
 .intro {
-  padding-top: 12px;
+  padding-top: var(--afstand-top);
 }
 
-h1 {
-  max-width: 11em;
-  font-size: var(--h1);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: 0;
-}
 
+/* .hero er et link (a). display: block gør, at det fylder hele bredden
+   som en almindelig boks */
 .hero {
-  margin-top: 20px;
+  display: block;
+  margin-top: var(--afstand-overskrift);
   background-color: var(--lightblack); /* ses kun mens videoen indlæses */
 }
 
@@ -354,10 +382,8 @@ h1 {
   padding-top: 40px;
 }
 
-/* Underteksten er gjort mindre i samme forhold som H1 (højst 18px) */
 .cases-tekst {
   max-width: 22em;
-  font-size: clamp(1rem, 0.9rem + 0.35vw, 1.125rem);
 }
 
 .cases-liste {
@@ -424,9 +450,9 @@ h1 {
 }
 
 .case-navn {
-  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+  font-size: var(--tekst-h3);
   font-weight: 500;
-  line-height: 1.2;
+  line-height: var(--linje-overskrift);
   letter-spacing: -0.01em;
 }
 
@@ -524,7 +550,7 @@ h1 {
 /* På mobil er knapperne store nok til at ramme med en finger (over 48px høje) */
 .ydelse {
   padding: 14px 16px;
-  font-size: var(--ydelse);
+  font-size: var(--tekst-h3);
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: 0;
@@ -565,9 +591,10 @@ h1 {
   padding-inline: 12px;
 }
 
+/* Ydelsesbeskrivelsen: samme størrelse som de små overskrifter (som på Om Popvirket) */
 .ydelse-tekst {
-  font-size: var(--h3);
-  line-height: 1.5;
+  font-size: var(--tekst-h3);
+  line-height: 1.4;
 }
 
 .laes-mere {
@@ -584,6 +611,12 @@ h1 {
 /* ---------- 8. Showreel ---------- */
 .showreel {
   padding-bottom: 40px;
+}
+
+/* Linket til casen under videoen */
+.showreel .laes-mere {
+  display: inline-block;
+  margin-top: 16px;
 }
 
 /* Wistia-videoen fylder hele bredden. Højden styrer Wistia selv ud fra
@@ -706,6 +739,7 @@ wistia-player[media-id="1cicd8besc"]:not(:defined) {
   :root {
     --kant: 23px;
     --header-hoejde: 80px;
+    --afstand-top: 24px;
   }
 
   /* Menu: tre lige store dele i et grid – logo | links | ikoner.
@@ -768,7 +802,7 @@ wistia-player[media-id="1cicd8besc"]:not(:defined) {
   }
 
   .intro {
-    padding-top: 16px;
+    padding-top: var(--afstand-top);
   }
 
   /* Variant A: videoen ligger i samme grid som resten af siden (med padding).
@@ -846,7 +880,16 @@ wistia-player[media-id="1cicd8besc"]:not(:defined) {
 
 /* --- Mobil: alt står under hinanden i samme rækkefølge som i HTML'en --- */
 .cases-side .ydelser {
-  padding-top: 12px;
+  padding-top: var(--afstand-top);
+}
+
+/* position + z-index: titlen og brødkrummen ligger OVER vælgerens hvide
+   baggrund, som er trukket op bag titlen (se .ydelser-vaelger).
+   Ellers dækker baggrunden bunden af brødkrummen */
+.cases-titel,
+.cases-side .broedkrummer {
+  position: relative;
+  z-index: 31;
 }
 
 .cases-titel {
@@ -872,6 +915,10 @@ wistia-player[media-id="1cicd8besc"]:not(:defined) {
   top: 0;
   z-index: 30;
   margin-inline: calc(var(--kant) * -1);
+  /* Negativ margin-top trækker vælgeren op, så der kun er 24px mellem titlen
+     og den pink knap. Paddingen bevarer den hvide baggrund bag topmenuen,
+     når vælgeren sidder fast */
+  margin-top: calc(24px - var(--header-hoejde));
   padding: var(--header-hoejde) var(--kant) 12px;
   background-color: var(--white);
 }
@@ -885,7 +932,7 @@ wistia-player[media-id="1cicd8besc"]:not(:defined) {
   padding: 14px 16px;
   background-color: var(--pink);
   color: var(--white);
-  font-size: var(--ydelse);
+  font-size: var(--tekst-h3);
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: 0;
@@ -925,6 +972,13 @@ wistia-player[media-id="1cicd8besc"]:not(:defined) {
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
+/* Når man vælger en ydelse på mobil, scroller siden hertil (main.js, afsnit 7).
+   scroll-margin-top: teksten lander lige under den faste pink knap
+   (topmenuens højde + knappens højde) i stedet for at gemme sig bag den */
+.ydelse-beskrivelse {
+  scroll-margin-top: calc(var(--header-hoejde) + 90px);
+}
+
 .cases-side .cases-liste {
   margin-top: 40px;
 }
@@ -936,16 +990,11 @@ wistia-player[media-id="1cicd8besc"]:not(:defined) {
   margin-top: 40px;
 }
 
-.cases-intro {
-  font-size: var(--brod); /* h2 er som standard stor, så størrelsen sættes her */
-  font-weight: 600;
-  line-height: 1.4;
-}
 
-/* På mobil vises kun de første 5 linjer (5 × linjehøjden 1.7 = 8.5em).
+/* På mobil vises kun de første 5 linjer (5 × linjehøjden 1.6 = 8em).
    transition på max-height gør, at teksten folder sig blødt ud */
 .cases-broedtekst {
-  max-height: 8.5em;
+  max-height: 8em;
   overflow: hidden;
   color: var(--lightblack);
   transition: max-height 0.5s ease;
@@ -974,11 +1023,6 @@ wistia-player[media-id="1cicd8besc"]:not(:defined) {
   padding-block: 56px 40px;
 }
 
-.kontakt-overskrift {
-  font-size: var(--menu);
-  font-weight: 400;
-  text-transform: uppercase;
-}
 
 .kontakt-mails {
   display: flex;
@@ -1108,9 +1152,9 @@ wistia-player[media-id="1cicd8besc"]:not(:defined) {
 }
 
 .case-tekst-navn {
-  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-size: var(--tekst-h3);
   font-weight: 500;
-  line-height: 1.2;
+  line-height: var(--linje-overskrift);
   letter-spacing: 0;
   text-align: center;
   text-transform: uppercase; /* som navnene i partnersektionen */
@@ -1140,7 +1184,7 @@ body:has(.kontakt-sektion) .footer-mails {
     column-gap: 60px;
     row-gap: 32px;
     align-items: start;
-    padding-block: 40px 0;
+    padding-block: var(--afstand-top) 0;
   }
 
   /* Venstre kolonne (titel + ydelser) fylder alle tre rækker og står fast
@@ -1155,7 +1199,7 @@ body:has(.kontakt-sektion) .footer-mails {
   /* På desktop er vælgeren bare en almindelig liste: ingen knap og ingen dropdown */
   .ydelser-vaelger {
     position: static;
-    margin-inline: 0;
+    margin: 0;
     padding: 0;
     background: none;
   }
@@ -1175,7 +1219,7 @@ body:has(.kontakt-sektion) .footer-mails {
   }
 
   .cases-titel {
-    margin-bottom: 32px;
+    margin-bottom: var(--afstand-overskrift);
   }
 
   .cases-side .ydelse-beskrivelse {
@@ -1196,13 +1240,6 @@ body:has(.kontakt-sektion) .footer-mails {
     margin-top: 16px;
   }
 
-  .cases-intro {
-    max-width: 24em;
-    font-weight: 400;
-    line-height: 1.7;
-    color: var(--lightblack);
-  }
-
   /* Hele teksten vises altid på desktop, så knappen skjules */
   .cases-broedtekst,
   .cases-broedtekst.er-aaben {
@@ -1215,10 +1252,6 @@ body:has(.kontakt-sektion) .footer-mails {
 
   .kontakt-sektion {
     padding-block: 120px 60px;
-  }
-
-  .kontakt-overskrift {
-    font-size: var(--h3);
   }
 
   body:has(.kontakt-sektion) .footer-mails {
@@ -1235,8 +1268,8 @@ body:has(.kontakt-sektion) .footer-mails {
 .om {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding-top: 12px;
+  gap: var(--afstand-overskrift);
+  padding-top: var(--afstand-top);
 }
 
 /* Afsnit nummer to (Ema og Thomas) får luft over sig */
@@ -1244,40 +1277,17 @@ body:has(.kontakt-sektion) .footer-mails {
   margin-top: 64px;
 }
 
-/* De små overskrifter: samme stil som "Skriv til os på" */
-.om-label {
-  font-size: var(--menu);
-  font-weight: 400;
-  line-height: 1.3;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
 
 .om-indhold {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 20px; /* afstand mellem afsnit */
 }
 
-/* Teksten på siden er lidt mindre end brødteksten andre steder (16-20px),
-   så den ikke fylder for meget og er let at læse */
-.om-indhold p {
-  font-size: clamp(1rem, 0.9rem + 0.35vw, 1.25rem);
-  line-height: 1.6;
-}
-
-/* Statement: stor tekst, men mindre end H1 (32-44px).
-   h2 er som standard fed, så vægten sættes her */
+/* SÆRLIG STØRRELSE: Statementet er en h2 i HTML'en (sidens titel er h1),
+   men det er sidens vigtigste budskab, så det får h1-størrelsen */
 .om-lead {
-  font-size: clamp(2rem, 1.2rem + 2vw, 2.75rem);
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-}
-
-.om-underoverskrift {
-  font-weight: 600;
-  line-height: 1.4;
+  font-size: var(--tekst-h1);
 }
 
 .om-tekst,
@@ -1312,15 +1322,12 @@ body:has(.kontakt-sektion) .footer-mails {
 
 /* Linjen under navnet (rolle), lidt mindre end navnet */
 .case-ydelse {
-  font-size: 0.9rem;
+  font-size: var(--tekst-lille);
   line-height: 1.4;
 }
 
-/* Præsentationsteksten er lidt mindre (16-18px) */
 .om-person-tekst {
   margin-top: 12px;
-  font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
-  line-height: 1.6;
 }
 
 /* "Læs mere om ..." (summary): ser ud som de andre "Læs mere"-links
@@ -1379,16 +1386,12 @@ body:has(.kontakt-sektion) .footer-mails {
     grid-template-columns: 240px minmax(0, 1fr);
     column-gap: 48px;
     align-items: start;
-    padding-top: 24px;
+    padding-top: var(--afstand-top);
   }
 
   /* Mindre luft, så Ema og Thomas kan ses, når siden loader */
   .om-team-sektion {
     margin-top: 80px;
-  }
-
-  .om-label {
-    font-size: 1.5rem;
   }
 
   /* Teksten bliver ikke for bred, så den er let at læse */
@@ -1406,17 +1409,111 @@ body:has(.kontakt-sektion) .footer-mails {
 }
 
 
+/* ===== CASE-SIDE (fx Ericka Jane) ===== */
+/* Genbruger Om Popvirket-layoutet (.om). Her står kun det nye:
+   brødkrummestien og venstre kolonne med titel + billede. */
+
+/* Brødkrummestien: lille tekst øverst. display: flex lægger punkterne på én
+   linje, og flex-wrap lader dem gå på næste linje, hvis der ikke er plads */
+.broedkrummer {
+  padding-top: var(--afstand-top);
+  font-size: var(--tekst-lille);
+  color: var(--lightblack);
+}
+
+.broedkrummer ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Skråstreg mellem punkterne. ::before sætter den ind foran alle undtagen det første */
+.broedkrummer li + li::before {
+  content: "/";
+  margin-right: 8px;
+}
+
+.broedkrummer a {
+  transition: color 0.3s ease;
+}
+
+.broedkrummer a:hover {
+  color: var(--pink);
+}
+
+/* MOBIL: display: contents "fjerner" de to kolonne-bokse, så titel, billede,
+   underoverskrift, video, tekst og link alle står direkte i .om (flex, kolonne).
+   Så kan order flytte billedet og linket ned i bunden:
+   titel, underoverskrift, video, tekst, billede, "Se alle cases" */
+.case-venstre,
+.case-detalje .om-indhold {
+  display: contents;
+}
+
+/* Billedet fylder hele bredden og beskæres til et kvadrat på mobil
+   (aspect-ratio + object-fit: cover), så det ikke fylder en hel skærm */
+.case-venstre img {
+  order: 1;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.case-detalje .laes-mere {
+  order: 2;
+}
+
+@media (min-width: 1024px) {
+  /* Bredere venstre kolonne end på Om Popvirket, så billedet fylder mere */
+  .case-detalje .om {
+    grid-template-columns: 360px minmax(0, 1fr);
+  }
+
+  /* DESKTOP: kolonne-boksene er tilbage (flex), så titel + billede står
+     til venstre og resten til højre */
+  .case-venstre,
+  .case-detalje .om-indhold {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* sticky: titel og billede står fast, mens højre side scroller forbi
+     (som venstre kolonne på Cases-siden) */
+  .case-venstre {
+    gap: var(--afstand-overskrift);
+    position: sticky;
+    top: calc(var(--header-hoejde) + var(--afstand-top));
+  }
+
+  /* Billedet vises i sin fulde højde på desktop */
+  .case-venstre img {
+    aspect-ratio: auto;
+  }
+}
+
+
 /* ===== KONTAKT ===== */
 /* Siden genbruger kontaktsektionen fra de andre sider uden at ændre HTML'en.
    Her står kun layoutet, som er anderledes på Kontakt-siden. */
 
 /* --- Mobil: titel, mails og formular under hinanden --- */
 .kontakt-side {
-  padding-top: 12px;
+  padding-top: var(--afstand-top);
 }
 
 .kontakt-side .kontakt-sektion {
   padding-top: 24px;
+}
+
+/* main har allerede afstanden i toppen, så brødkrummen skal ikke have den igen.
+   margin-bottom: samme luft ned til titlen som på de andre sider */
+.kontakt-side .broedkrummer {
+  padding-top: 0;
+  margin-bottom: var(--afstand-top);
 }
 
 /* "Skriv til os på" og "Eller her" vises ikke på denne side (som i Figma),
@@ -1452,13 +1549,14 @@ body:has(.kontakt-sektion) .footer-mails {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     grid-template-areas:
-      "titel  formular"
-      "mails  formular";
-    grid-template-rows: auto 1fr;
+      "krummer krummer"
+      "titel   formular"
+      "mails   formular";
+    grid-template-rows: auto auto 1fr;
     column-gap: clamp(40px, 6vw, 96px);
-    row-gap: 32px;
+    row-gap: var(--afstand-overskrift);
     align-items: start;
-    padding-top: clamp(40px, 5vw, 80px);
+    padding-top: var(--afstand-top);
     padding-bottom: 60px;
   }
 
@@ -1466,15 +1564,24 @@ body:has(.kontakt-sektion) .footer-mails {
     display: contents;
   }
 
+  /* Brødkrummen går hen over begge kolonner. Gridets row-gap (24px) giver
+     luften til titlen. Den negative margin trækker forskellen fra, så
+     afstanden bliver --afstand-top som på de andre sider */
+  .kontakt-side .broedkrummer {
+    grid-area: krummer;
+    margin-bottom: calc(var(--afstand-top) - var(--afstand-overskrift));
+  }
+
   .kontakt-titel {
     grid-area: titel;
   }
 
-  /* Mails i stor, sort skrift som i Figma. clamp gør dem mindre på tablet */
+  /* Mails i stor, sort skrift som i Figma (samme størrelse som h2) */
   .kontakt-side .kontakt-mails {
     grid-area: mails;
     gap: 16px;
-    font-size: clamp(1.25rem, 0.5rem + 1.7vw, 2.25rem);
+    font-size: var(--tekst-h2);
+    line-height: var(--linje-overskrift);
   }
 
   .kontakt-side .kontakt-mails a {

@@ -38,12 +38,6 @@
         <li><a href="cases.html">Cases</a></li>
         <li><a href="om-popvirket.html">Om Popvirket</a></li>
         <li><a href="kontakt.html">Kontakt os</a></li>
-        <!-- Sprogvalg: kun visuelt for nu (gør ingenting endnu) -->
-        <li class="sprog">
-          <button type="button" class="sprog-knap" aria-pressed="true" lang="da">DK</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" class="sprog-knap" aria-pressed="false" lang="en">EN</button>
-        </li>
       </ul>
 
       <!-- PLADSHOLDER: href="#" skal erstattes med Popvirkets rigtige profil-links -->
@@ -61,7 +55,9 @@
     <section class="intro" aria-labelledby="forside-titel">
       <h1 id="forside-titel">Kreative projektledere for popkulturen</h1>
 
-      <div class="hero">
+      <!-- Hele videoen er et link til Om Popvirket. aria-label: linkets tekst
+           for skærmlæsere, da videoen selv er skjult for dem -->
+      <a class="hero" href="om-popvirket.html" aria-label="Læs om Popvirket">
         <!-- Videoen er pynt og har ingen lyd, så den skjules for skærmlæsere.
              Ingen "controls" + de tre disable-attributter sørger for, at browseren
              ikke viser afspilningsknapper, billede-i-billede eller AirPlay ovenpå -->
@@ -71,7 +67,7 @@
                controlslist="nodownload nofullscreen noremoteplayback">
           <source src="video/hero.mp4" type="video/mp4">
         </video>
-      </div>
+      </a>
     </section>
 
     <!-- ========== 4. TEKST + CASES ========== -->
@@ -89,11 +85,11 @@
            <span class="case-ydelse">Artistbranding og world building</span>
            data-moerk: billedet er mørkt, så menuteksten skifter til lys, når den ligger ovenpå -->
       <div class="cases-liste">
-        <a class="case" href="cases.html">
+        <a class="case" href="erika-jane.html">
           <figure>
             <img src="img/cases/erika.webp" alt="" loading="lazy" width="344" height="344">
             <figcaption>
-              <span class="case-navn">Erika Jane</span>
+              <span class="case-navn">Ericka Jane</span>
             </figcaption>
           </figure>
         </a>
@@ -141,6 +137,42 @@
         <div class="case case-logo">
           <img src="img/popvirket-tekst_rhinesten2.webp" alt="" loading="lazy" width="344" height="201">
         </div>
+      </div>
+    </section>
+
+    <!-- ========== EMA OG THOMAS ==========
+         Genbruger afsnittet "Ema og Thomas" fra Om Popvirket: samme klasser
+         (.om, .om-team-sektion, .om-team, case-kortet med billede 2 ved hover
+         og navn/rolle), så den fælles CSS virker uden ændringer.
+         Kortene er links til Om Popvirket, ligesom case-kortene er links
+         .om-indhold samler billederne og linket i højre kolonne på desktop -->
+    <section class="om om-team-sektion" aria-labelledby="team-titel">
+      <h2 id="team-titel" class="om-label">Mød Ema og Thomas</h2>
+
+      <div class="om-indhold">
+        <div class="om-team">
+          <a class="case om-kort" href="om-popvirket.html">
+            <figure>
+              <img class="om-billede" src="img/ema.webp" alt="Ema sidder på hug foran en hvid baggrund med sit navn skrevet i rhinsten" width="1050" height="1400" loading="lazy">
+              <img class="case-billede-2" src="img/ema-2.webp" alt="" width="1120" height="1400" loading="lazy">
+              <figcaption>
+                <span class="case-navn">Ema</span>
+                <span class="case-ydelse">Direktør og medstifter</span>
+              </figcaption>
+            </figure>
+          </a>
+          <a class="case om-kort" href="om-popvirket.html">
+            <figure>
+              <img class="om-billede" src="img/thomas.webp" alt="Thomas står og smiler foran en hvid baggrund" width="976" height="1362" loading="lazy">
+              <img class="case-billede-2" src="img/thomas-2.webp" alt="" width="1120" height="1400" loading="lazy">
+              <figcaption>
+                <span class="case-navn">Thomas</span>
+                <span class="case-ydelse">Direktør og medstifter</span>
+              </figcaption>
+            </figure>
+          </a>
+        </div>
+        <a class="laes-mere" href="om-popvirket.html">Læs mere om Popvirket</a>
       </div>
     </section>
 
@@ -201,9 +233,9 @@
       </div>
     </section>
 
-    <!-- ========== 7. SHOWREEL: CLUB ERICKA ========== -->
+    <!-- ========== 7. SHOWREEL: CKLUB ERICKA ========== -->
     <section class="showreel" aria-labelledby="showreel-titel">
-      <h2 id="showreel-titel" class="visuelt-skjult">Showreel: Club Ericka</h2>
+      <h2 id="showreel-titel" class="visuelt-skjult">Showreel: CKlub EriCKa</h2>
       <!-- Wistia-video. De to scripts henter Wistias afspiller.
            aspect er videoens format (bredde / højde), så afspilleren selv
            får den rigtige højde på både desktop og mobil -->
@@ -212,6 +244,9 @@
         <script src="https://fast.wistia.com/embed/1cicd8besc.js" async type="module"></script>
         <wistia-player media-id="1cicd8besc" aspect="1.7142857142857142"></wistia-player>
       </div>
+      <!-- Videoen kan ikke selv være et link, for så kunne man ikke trykke play.
+           Derfor et link under den til casen -->
+      <a class="laes-mere" href="erika-jane.html">Se casen med Ericka Jane</a>
     </section>
 
   </main>

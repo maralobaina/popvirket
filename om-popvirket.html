@@ -38,12 +38,6 @@
         <li><a href="cases.html">Cases</a></li>
         <li><a href="om-popvirket.html" aria-current="page">Om Popvirket</a></li>
         <li><a href="kontakt.html">Kontakt os</a></li>
-        <!-- Sprogvalg: kun visuelt for nu (gør ingenting endnu) -->
-        <li class="sprog">
-          <button type="button" class="sprog-knap" aria-pressed="true" lang="da">DK</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" class="sprog-knap" aria-pressed="false" lang="en">EN</button>
-        </li>
       </ul>
 
       <!-- PLADSHOLDER: href="#" skal erstattes med Popvirkets rigtige profil-links -->
@@ -57,6 +51,15 @@
 
   <!-- class="om-side": bruges i CSS'en til det, der kun gælder for Om Popvirket -->
   <main id="indhold" class="om-side">
+
+    <!-- ========== BRØDKRUMMESTI ==========
+         Samme som på case-siderne: viser, hvor man er, og linker til forsiden -->
+    <nav class="broedkrummer" aria-label="Brødkrummesti">
+      <ol>
+        <li><a href="index.html">Forside</a></li>
+        <li aria-current="page">Om Popvirket</li>
+      </ol>
+    </nav>
 
     <!-- ========== OM POPVIRKET ==========
          Siden følger et fast grid: venstre kolonne har små overskrifter
@@ -92,11 +95,10 @@
             </figure>
           </div>
           <!-- details/summary: HTML'ens egen fold-ud-boks. Teksten er skjult,
-               indtil man klikker på "Læs mere". Ingen JavaScript.
-               PLADSHOLDER: den personlige detalje i kantede parenteser skal udfyldes -->
+               indtil man klikker på "Læs mere". Ingen JavaScript. -->
           <details class="om-mere">
             <summary>Læs mere om Ema</summary>
-            <p class="om-person-tekst">Ema er den ene halvdel af Popvirket og står både på scenen og backstage. Hun er med fra den første idé til det færdige projekt og sørger for, at det kreative og det praktiske går hånd i hånd. [Tilføj en personlig detalje, fx hvad hun er særligt god til, eller hvilken artist hun altid vender tilbage til.]</p>
+            <p class="om-person-tekst">Ema er den ene halvdel af Popvirket og står både på scenen og backstage. Hun er med fra den første idé til det færdige projekt og sørger for, at det kreative og det praktiske går hånd i hånd.</p>
           </details>
         </article>
         <article class="om-person">
@@ -111,11 +113,10 @@
             </figure>
           </div>
           <!-- details/summary: HTML'ens egen fold-ud-boks. Teksten er skjult,
-               indtil man klikker på "Læs mere". Ingen JavaScript.
-               PLADSHOLDER: den personlige detalje i kantede parenteser skal udfyldes -->
+               indtil man klikker på "Læs mere". Ingen JavaScript. -->
           <details class="om-mere">
             <summary>Læs mere om Thomas</summary>
-            <p class="om-person-tekst">Thomas er den anden halvdel af Popvirket og står både på scenen og backstage. Han kender musikbranchen indefra og sørger for, at projekterne rammer både artisten og publikum. [Tilføj en personlig detalje, fx hvad han er særligt god til, eller hvilken artist han altid vender tilbage til.]</p>
+            <p class="om-person-tekst">Thomas er den anden halvdel af Popvirket og står både på scenen og backstage. Han kender musikbranchen indefra og sørger for, at projekterne rammer både artisten og publikum.</p>
           </details>
         </article>
       </div>

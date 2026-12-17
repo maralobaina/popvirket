@@ -38,12 +38,6 @@
         <li><a href="cases.html" aria-current="page">Cases</a></li>
         <li><a href="om-popvirket.html">Om Popvirket</a></li>
         <li><a href="kontakt.html">Kontakt os</a></li>
-        <!-- Sprogvalg: kun visuelt for nu (gør ingenting endnu) -->
-        <li class="sprog">
-          <button type="button" class="sprog-knap" aria-pressed="true" lang="da">DK</button>
-          <span aria-hidden="true">/</span>
-          <button type="button" class="sprog-knap" aria-pressed="false" lang="en">EN</button>
-        </li>
       </ul>
 
       <!-- PLADSHOLDER: href="#" skal erstattes med Popvirkets rigtige profil-links -->
@@ -58,6 +52,15 @@
   <!-- class="cases-side": bruges i CSS'en til det, der kun gælder for Cases-siden -->
   <main id="indhold" class="cases-side">
 
+    <!-- ========== BRØDKRUMMESTI ==========
+         Samme som på case-siderne: viser, hvor man er, og linker til forsiden -->
+    <nav class="broedkrummer" aria-label="Brødkrummesti">
+      <ol>
+        <li><a href="index.html">Forside</a></li>
+        <li aria-current="page">Cases</li>
+      </ol>
+    </nav>
+
     <!-- ========== YDELSER + CASES ==========
          Samme HTML og klasser som ydelserne og artist-griddet på forsiden,
          så den fælles CSS og JavaScript virker her uden ændringer.
@@ -66,7 +69,7 @@
       <!-- Venstre side: titel + ydelser. På desktop står den fast (sticky),
            når man scroller -->
       <div class="ydelser-menu">
-        <h1 id="cases-titel" class="cases-titel">Cases</h1>
+        <h1 id="cases-titel" class="cases-titel om-label">Cases</h1>
 
         <!-- Vælgeren: på mobil en pink knap, der sidder fast øverst, og en liste,
              der åbner som dropdown. På desktop vises listen bare som den er -->
@@ -115,11 +118,11 @@
 
         <!-- data-ydelser: hvilke ydelser casen hører til (flere adskilles med mellemrum) -->
         <div class="cases-liste">
-          <a class="case" href="cases.html" data-ydelser="content branding projektledelse">
+          <a class="case" href="erika-jane.html" data-ydelser="content branding projektledelse">
             <figure>
               <img src="img/cases/erika.webp" alt="" loading="lazy" width="344" height="344">
               <figcaption>
-                <span class="case-navn">Erika Jane</span>
+                <span class="case-navn">Ericka Jane</span>
               </figcaption>
             </figure>
           </a>
