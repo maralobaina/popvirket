@@ -89,15 +89,14 @@
            alt="" fordi navnet i figcaption allerede fortæller, hvad linket er
            (ellers ville skærmlæsere læse navnet to gange).
            Senere kan der tilføjes en linje under navnet i figcaption, fx:
-           <span class="case-ydelse">Artistbranding og release-kampagne</span>
+           <span class="case-ydelse">Artistbranding og world building</span>
            data-moerk: billedet er mørkt, så menuteksten skifter til lys, når den ligger ovenpå -->
       <div class="cases-liste">
-        <!-- PLADSHOLDER: artistens navn mangler -->
         <a class="case" href="cases.html">
           <figure>
             <img src="img/cases/erika.webp" alt="" loading="lazy" width="344" height="344">
             <figcaption>
-              <span class="case-navn">[navn]</span>
+              <span class="case-navn">Erika Jane</span>
             </figcaption>
           </figure>
         </a>
@@ -173,29 +172,26 @@
            main.js henter teksten og viser den i .ydelse-tekst, når man klikker. -->
       <ul class="ydelser-liste">
         <li>
-          <button type="button" class="ydelse er-aktiv" aria-pressed="true"
-                  data-beskrivelse="Vi skaber et genkendeligt univers omkring din artist, fra visuel identitet til tone of voice.">
-            Artistbranding og world building
-          </button>
-        </li>
-        <li>
-          <!-- PLADSHOLDER: beskrivelsen findes ikke i Figma endnu -->
-          <button type="button" class="ydelse" aria-pressed="false"
-                  data-beskrivelse="[Beskrivelse af release-kampagner – indsæt tekst]">
-            Release-kampagner
-          </button>
-        </li>
-        <li>
-          <!-- PLADSHOLDER: beskrivelsen findes ikke i Figma endnu -->
-          <button type="button" class="ydelse" aria-pressed="false"
-                  data-beskrivelse="[Beskrivelse af content og sociale medier – indsæt tekst]">
+          <button type="button" class="ydelse er-aktiv" aria-pressed="true" data-ydelse="content"
+                  data-beskrivelse="Indhold, der taler popkulturens sprog og rammer publikum der, hvor de er.">
             Content og sociale medier
           </button>
         </li>
         <li>
-          <!-- PLADSHOLDER: beskrivelsen findes ikke i Figma endnu -->
-          <button type="button" class="ydelse" aria-pressed="false"
-                  data-beskrivelse="[Beskrivelse af kreativ projektledelse – indsæt tekst]">
+          <button type="button" class="ydelse" aria-pressed="false" data-ydelse="branding"
+                  data-beskrivelse="Vi bygger et univers omkring artisten, som publikum kan genkende og blive i.">
+            Artistbranding og world building
+          </button>
+        </li>
+        <li>
+          <button type="button" class="ydelse" aria-pressed="false" data-ydelse="events"
+                  data-beskrivelse="Oplevelser, der samler publikum, og viden om popkultur, vi gerne deler.">
+            Events, workshops og undervisning
+          </button>
+        </li>
+        <li>
+          <button type="button" class="ydelse" aria-pressed="false" data-ydelse="projektledelse"
+                  data-beskrivelse="Vi holder styr på helheden, så den gode idé også ender på scenen.">
             Kreativ projektledelse
           </button>
         </li>
@@ -203,8 +199,8 @@
 
       <div class="ydelse-beskrivelse">
         <!-- aria-live: skærmlæsere læser den nye tekst op, når den skifter -->
-        <p class="ydelse-tekst" aria-live="polite">Vi skaber et genkendeligt univers omkring din artist, fra visuel identitet til tone of voice.</p>
-        <a class="laes-mere" href="cases.html">Læs mere</a>
+        <p class="ydelse-tekst" aria-live="polite">Indhold, der taler popkulturens sprog og rammer publikum der, hvor de er.</p>
+        <a class="laes-mere" href="cases.html#ydelser">Læs mere</a>
       </div>
     </section>
 

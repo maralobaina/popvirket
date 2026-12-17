@@ -6,6 +6,9 @@
    4. Menufarve over mørke områder
    5. Partnere (navnene skifter)
    6. Blød scroll (Lenis)
+   7. Læs mere (Cases-siden, mobil)
+   8. Ydelsesmenu, der klapper sammen (Cases-siden, mobil)
+   9. Vælg ydelse fra adressen (Cases-siden)
    ========================================================= */
 
 
@@ -54,6 +57,19 @@ desktopSkaerm.addEventListener("change", function () {
 /* ---------- 2. Ydelser ---------- */
 const ydelsesKnapper = document.querySelectorAll(".ydelse");
 const ydelseTekst = document.querySelector(".ydelse-tekst");
+// Alt INDE i ydelsessektionen med data-ydelser: cases og tekstblokke (Cases-siden).
+// Griddet på forsiden ligger uden for sektionen, så det bliver ikke filtreret.
+const ydelsesIndhold = document.querySelectorAll(".ydelser [data-ydelser]");
+
+// Viser kun de cases og tekster, der hører til den valgte ydelse.
+// data-ydelser er en liste med ord, fx "branding content".
+// split(" ") laver den om til en liste, og includes() tjekker, om ydelsen er med.
+function visIndhold(ydelse) {
+  ydelsesIndhold.forEach(function (element) {
+    const ydelser = element.dataset.ydelser.split(" ");
+    element.hidden = !ydelser.includes(ydelse); // hidden skjuler elementet
+  });
+}
 
 ydelsesKnapper.forEach(function (knap) {
   knap.addEventListener("click", function () {
@@ -69,8 +85,24 @@ ydelsesKnapper.forEach(function (knap) {
 
     // Vis knappens beskrivelse (gemt i data-beskrivelse i HTML'en)
     ydelseTekst.textContent = knap.dataset.beskrivelse;
+
+    // Vis de cases og tekster, der hører til ydelsen
+    visIndhold(knap.dataset.ydelse);
+
+    // Forsiden: "Læs mere" sender den valgte ydelse med til Cases-siden,
+    // fx cases.html?ydelse=events#ydelser
+    const laesMereLink = document.querySelector(".laes-mere");
+    if (laesMereLink) {
+      laesMereLink.href = "cases.html?ydelse=" + knap.dataset.ydelse + "#ydelser";
+    }
   });
 });
+
+// Når siden loader, vises kun cases til den ydelse, der er aktiv fra start
+const aktivYdelse = document.querySelector(".ydelse.er-aktiv");
+if (aktivYdelse) {
+  visIndhold(aktivYdelse.dataset.ydelse);
+}
 
 
 /* ---------- 3. Hero-video ---------- */
@@ -151,22 +183,26 @@ function visNaestePartner() {
   tilpasPartner(partnerNavne[aktivPartner]);
 }
 
-// Skiftet går på pause, når musen er over sektionen, så man kan nå at læse
-partnerSektion.addEventListener("mouseenter", function () {
-  partnerPause = true;
-});
-partnerSektion.addEventListener("mouseleave", function () {
-  partnerPause = false;
-});
+// Koden herunder skal kun køre på sider, der HAR en partnersektion (forsiden).
+// Uden if'en ville den give en fejl på fx Cases-siden og stoppe resten af scriptet.
+if (partnerSektion) {
+  // Skiftet går på pause, når musen er over sektionen, så man kan nå at læse
+  partnerSektion.addEventListener("mouseenter", function () {
+    partnerPause = true;
+  });
+  partnerSektion.addEventListener("mouseleave", function () {
+    partnerPause = false;
+  });
 
-tilpasPartner(partnerNavne[aktivPartner]);
-window.addEventListener("resize", function () {
   tilpasPartner(partnerNavne[aktivPartner]);
-});
+  window.addEventListener("resize", function () {
+    tilpasPartner(partnerNavne[aktivPartner]);
+  });
 
-// Har brugeren bedt om mindre bevægelse, står det første navn bare stille
-if (!reducerBevaegelse) {
-  setInterval(visNaestePartner, partnerTempo);
+  // Har brugeren bedt om mindre bevægelse, står det første navn bare stille
+  if (!reducerBevaegelse) {
+    setInterval(visNaestePartner, partnerTempo);
+  }
 }
 
 
@@ -179,4 +215,98 @@ if (typeof Lenis !== "undefined") {
     autoRaf: true,
     anchors: true
   });
+}
+
+
+/* ---------- 7. Læs mere (Cases-siden, mobil) ---------- */
+// Viser eller skjuler resten af teksten. Findes kun på Cases-siden,
+// så koden kører kun, hvis knappen er der.
+const laesMereKnap = document.querySelector(".laes-mere-knap");
+
+if (laesMereKnap) {
+  laesMereKnap.addEventListener("click", function () {
+    // Brødteksten i den tekstblok, der vises lige nu (den uden hidden)
+    const tekst = document.querySelector(".ydelse-indhold:not([hidden]) .cases-broedtekst");
+    // scrollHeight er tekstens fulde højde. Den gemmes i en CSS-variabel,
+    // så overgangen i CSS'en ved, hvor høj teksten skal blive
+    tekst.style.setProperty("--fuld-hoejde", tekst.scrollHeight + "px");
+    // toggle tilføjer klassen, hvis den mangler, og fjerner den, hvis den er der.
+    // Den giver true tilbage, når teksten er åben
+    const erAaben = tekst.classList.toggle("er-aaben");
+    laesMereKnap.setAttribute("aria-expanded", erAaben);
+    laesMereKnap.textContent = erAaben ? "Læs mindre" : "Læs mere";
+  });
+
+  // Når man vælger en anden ydelse, starter teksten lukket igen
+  ydelsesKnapper.forEach(function (knap) {
+    knap.addEventListener("click", function () {
+      document.querySelectorAll(".cases-broedtekst").forEach(function (tekst) {
+        tekst.classList.remove("er-aaben");
+      });
+      laesMereKnap.setAttribute("aria-expanded", "false");
+      laesMereKnap.textContent = "Læs mere";
+    });
+  });
+}
+
+
+/* ---------- 8. Ydelsesmenu, der klapper sammen (Cases-siden, mobil) ---------- */
+// Menuen er sticky. Når den sidder fast øverst, klapper den sammen til én knap,
+// så den ikke fylder hele skærmen. Knappen åbner listen igen.
+const ydelserMenu = document.querySelector(".ydelser-menu");
+
+if (ydelserMenu) {
+  const ydelserToggle = document.querySelector(".ydelser-toggle");
+  const toggleTekst = document.querySelector(".ydelser-toggle-tekst");
+
+  function tjekYdelserMenu() {
+    // Kun på mobil og tablet. På desktop er menuen altid foldet ud
+    if (desktopSkaerm.matches) {
+      ydelserMenu.classList.remove("er-klappet", "er-aaben");
+      return;
+    }
+    // Menuen "sidder fast", når dens top er nået op til sin sticky-position
+    const stickyTop = parseFloat(getComputedStyle(ydelserMenu).top);
+    const sidderFast = ydelserMenu.getBoundingClientRect().top <= stickyTop + 1;
+
+    ydelserMenu.classList.toggle("er-klappet", sidderFast);
+    if (!sidderFast) {
+      ydelserMenu.classList.remove("er-aaben");
+      ydelserToggle.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  // Toggle-knappen åbner og lukker listen
+  ydelserToggle.addEventListener("click", function () {
+    const erAaben = ydelserMenu.classList.toggle("er-aaben");
+    ydelserToggle.setAttribute("aria-expanded", erAaben);
+  });
+
+  // Når man vælger en ydelse, skifter knappens tekst, og listen lukker igen
+  ydelsesKnapper.forEach(function (knap) {
+    knap.addEventListener("click", function () {
+      toggleTekst.textContent = knap.textContent.trim();
+      ydelserMenu.classList.remove("er-aaben");
+      ydelserToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  window.addEventListener("scroll", tjekYdelserMenu, { passive: true });
+  window.addEventListener("resize", tjekYdelserMenu);
+  tjekYdelserMenu();
+}
+
+
+/* ---------- 9. Vælg ydelse fra adressen (Cases-siden) ---------- */
+// Kommer man fra forsiden via "Læs mere", står den valgte ydelse i adressen,
+// fx cases.html?ydelse=events. Så "klikker" vi på den knap, så siden starter
+// på den rigtige ydelse. Står der ingen ydelse, sker der ingenting.
+// Afsnittet ligger sidst, så alle klik-funktionerne ovenfor er sat op først.
+const valgtYdelse = new URLSearchParams(window.location.search).get("ydelse");
+
+if (valgtYdelse) {
+  const valgtKnap = document.querySelector('.ydelse[data-ydelse="' + valgtYdelse + '"]');
+  if (valgtKnap) {
+    valgtKnap.click();
+  }
 }

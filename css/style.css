@@ -25,7 +25,7 @@
   --brod: clamp(1.0625rem, 0.9rem + 0.6vw, 1.5625rem);  /* 17px → 25px */
   --menu: clamp(1rem, 0.9rem + 0.25vw, 1.125rem);       /* 16px → 18px (mindre end Figmas 22px) */
   --footer: clamp(1rem, 0.95rem + 0.15vw, 1.125rem);    /* 16px → 18px */
-  --ydelse: clamp(1rem, 0.85rem + 0.75vw, 1.6875rem);   /* 16px → 27px (mindre end Figmas 31px) */
+  --ydelse: clamp(1.25rem, 1rem + 0.75vw, 1.6875rem);   /* 20px → 27px (mindre end Figmas 31px) */
 
   /* Figma angiver letter-spacing som -1.9 %. Det svarer til -0.019em
      (fx -0.475px ved 25px), så det skalerer med skriftstørrelsen */
@@ -279,6 +279,12 @@ body.menu-aaben {
   width: 44px;
 }
 
+/* Aktiv side (aria-current="page" i HTML): menupunktet er pink.
+   ".nav" foran gør reglen stærk nok til også at gælde over mørke billeder */
+.nav .nav-links a[aria-current="page"] {
+  color: var(--pink);
+}
+
 /* Læsbarhed: når et menupunkt ligger over et mørkt område (data-moerk i HTML),
    giver main.js punktet klassen .er-moerk, og teksten skifter til lys.
    Hover er stadig pink. Gælder ikke, når mobilmenuen er åben (den er hvid) */
@@ -504,8 +510,9 @@ h1 {
   align-items: flex-start;
 }
 
+/* På mobil er knapperne store nok til at ramme med en finger (over 48px høje) */
 .ydelse {
-  padding: 10px 12px;
+  padding: 14px 16px;
   font-size: var(--ydelse);
   font-weight: 600;
   line-height: 1.3;
@@ -554,10 +561,12 @@ h1 {
 
 .laes-mere {
   color: var(--lightblack);
+  transition: color 0.3s ease;
 }
 
+/* Hover: teksten bliver pink, ligesom i menuen */
 .laes-mere:hover {
-  text-decoration: underline;
+  color: var(--pink);
 }
 
 
@@ -595,10 +604,12 @@ h1 {
 
 .footer-mails a {
   color: var(--lightblack);
+  transition: color 0.3s ease;
 }
 
+/* Hover: teksten bliver pink, ligesom i menuen */
 .footer-mails a:hover {
-  text-decoration: underline;
+  color: var(--pink);
 }
 
 .footer-logo {
@@ -841,6 +852,369 @@ h1 {
   aspect-ratio: auto;
   max-height: none;
   min-height: 0;
+}
+
+
+/* ===== CASES-SIDEN ===== */
+/* Genbruger .ydelser, .ydelse, .ydelse-beskrivelse, .cases-liste og .case
+   fra forsiden. Her står kun det, der er nyt eller anderledes på Cases-siden. */
+
+/* --- Mobil: alt står under hinanden i samme rækkefølge som i HTML'en --- */
+.cases-side .ydelser {
+  padding-top: 12px;
+}
+
+.cases-titel {
+  margin-bottom: 24px;
+}
+
+/* --- Ydelsesmenuen (titel + knapper) ---
+   sticky: menuen bliver hængende under den faste topmenu, når man scroller.
+   Den har en baggrund, så cases ikke skinner igennem på mobil */
+.ydelser-menu {
+  position: sticky;
+  top: var(--header-hoejde);
+  z-index: 30;
+  padding-bottom: 8px;
+  background-color: var(--white);
+}
+
+/* Toggle-knappen er skjult, indtil menuen klapper sammen */
+.ydelser-toggle {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 16px;
+  background-color: var(--pink);
+  color: var(--white);
+  font-size: var(--ydelse);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-align: left;
+  box-shadow: inset 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Pilen vender op, når listen er åben */
+.ydelser-toggle-pil {
+  transition: transform 0.3s ease;
+}
+
+.ydelser-menu.er-aaben .ydelser-toggle-pil {
+  transform: rotate(180deg);
+}
+
+/* Listen kan folde sig blødt sammen: max-height går fra 500px til 0.
+   overflow: hidden skjuler det, der ikke er plads til */
+.ydelser-menu .ydelser-liste {
+  max-height: 500px;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+/* MOBIL, sammenklappet (klassen sættes af main.js, når man scroller forbi):
+   titlen skjules, toggle-knappen vises, og listen folder sig sammen */
+.ydelser-menu.er-klappet .cases-titel {
+  display: none;
+}
+
+/* En hvid "skygge" opad dækker området bag den gennemsigtige topmenu,
+   så teksten ikke skinner igennem bag logoet, mens menuen sidder fast */
+.ydelser-menu.er-klappet {
+  box-shadow: 0 calc(var(--header-hoejde) * -1) 0 var(--white);
+}
+
+.ydelser-menu.er-klappet .ydelser-toggle {
+  display: flex;
+}
+
+.ydelser-menu.er-klappet .ydelser-liste {
+  max-height: 0;
+}
+
+/* ... men når man trykker på toggle-knappen, folder listen sig ud igen */
+.ydelser-menu.er-klappet.er-aaben .ydelser-liste {
+  max-height: 500px;
+}
+
+.cases-side .cases-liste {
+  margin-top: 40px;
+}
+
+.cases-om {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.cases-intro {
+  font-size: var(--brod); /* h2 er som standard stor, så størrelsen sættes her */
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* På mobil vises kun de første 5 linjer (5 × linjehøjden 1.7 = 8.5em).
+   transition på max-height gør, at teksten folder sig blødt ud */
+.cases-broedtekst {
+  max-height: 8.5em;
+  overflow: hidden;
+  color: var(--lightblack);
+  transition: max-height 0.5s ease;
+}
+
+/* Når man har trykket "Læs mere", sætter main.js tekstens fulde højde
+   i variablen --fuld-hoejde, så overgangen ved præcis, hvor langt den skal */
+.cases-broedtekst.er-aaben {
+  max-height: var(--fuld-hoejde);
+}
+
+.laes-mere-knap {
+  transition: color 0.3s ease;
+  padding-top: 16px;
+  border-top: 1px solid var(--lightblack);
+  color: var(--lightblack);
+  text-align: left;
+}
+
+.laes-mere-knap:hover {
+  color: var(--pink);
+}
+
+/* --- Kontaktsektion med formular --- */
+.kontakt-sektion {
+  padding-block: 56px 40px;
+}
+
+.kontakt-overskrift {
+  font-size: var(--menu);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.kontakt-mails {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.kontakt-mails a {
+  color: var(--lightblack);
+  transition: color 0.3s ease;
+}
+
+/* Hover: teksten bliver pink, ligesom i menuen */
+.kontakt-mails a:hover {
+  color: var(--pink);
+}
+
+.kontakt-undertitel {
+  margin-top: 24px;
+  text-transform: uppercase;
+}
+
+.kontakt-formular {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 710px;
+  margin-top: 16px;
+}
+
+/* Felterne har pink kant som i Figma. font: inherit giver dem sidens skrift */
+.kontakt-formular input,
+.kontakt-formular textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--pink);
+  background-color: transparent;
+  font: inherit;
+  color: var(--black);
+}
+
+.kontakt-formular textarea {
+  resize: vertical; /* brugeren kan kun gøre feltet højere, ikke bredere */
+}
+
+.kontakt-knap {
+  align-self: flex-start;
+  padding: 12px 28px;
+  background-color: var(--pink);
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* Hover: samme indre skygge som den valgte ydelse, så man kan se,
+   at knappen kan trykkes. Skifter med det samme, ligesom ydelserne */
+.kontakt-knap:hover {
+  box-shadow: inset 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* --- Filtrering: cases, der ikke hører til den valgte ydelse, får
+       attributten hidden (main.js). Reglen sikrer, at de altid skjules,
+       også når de har display: flex --- */
+.case[hidden],
+.ydelse-indhold[hidden] {
+  display: none;
+}
+
+/* Tekstblokken til hver ydelse: underoverskrift og brødtekst under hinanden */
+.ydelse-indhold {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* --- Case med to billeder (fx Tise) ---
+   Billede 2 ligger oven på billede 1 og er usynligt (opacity: 0).
+   Ved hover eller tastaturfokus toner det frem. På mobil (ingen hover)
+   vises kun billede 1, så billede 2 er skjult helt */
+.case-billede-2 {
+  display: none;
+}
+
+@media (hover: hover) {
+  .case-billede-2 {
+    display: block;
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .case:hover .case-billede-2,
+  .case:focus-visible .case-billede-2 {
+    opacity: 1;
+  }
+}
+
+/* --- Runde logoer (fx Bandakademiet): billedet og tintet bliver runde
+       med border-radius: 50%. Navnet står i hjørnet og kan ramme både
+       cirklen og den tomme baggrund, så det får sin egen lyse baggrund
+       og sort tekst, så det altid kan læses --- */
+.case-rund img,
+.case-rund figure::after {
+  border-radius: 50%;
+}
+
+.case-rund figcaption {
+  background: none;
+  color: var(--black);
+}
+
+.case-rund .case-navn {
+  padding: 2px 8px;
+  background-color: var(--white);
+}
+
+/* --- Cases uden billede: et gult felt med navnet, samme størrelse som billederne --- */
+.case-tekst {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  padding: 20px;
+  background-color: var(--yellow);
+}
+
+.case-tekst-navn {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: uppercase; /* som navnene i partnersektionen */
+}
+
+/* Siden har sin egen kontaktsektion med mails, så på mobil skjules mails
+   i footeren, ellers står de to gange lige efter hinanden (som i Figma).
+   :has() betyder "hvis siden indeholder en .kontakt-sektion" */
+body:has(.kontakt-sektion) .footer-mails {
+  display: none;
+}
+
+/* --- Desktop: to kolonner. Titel og ydelser til venstre,
+       beskrivelse, cases og tekst til højre --- */
+@media (min-width: 1024px) {
+
+  /* grid-template-areas giver hvert område et navn, så man kan "tegne" layoutet */
+  .cases-side .ydelser {
+    display: grid;
+    /* minmax(0, 1fr): højre kolonne må gerne blive smal, så venstre kolonne
+       altid får plads til ydelserne på én linje */
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "menu  beskrivelse"
+      "menu  cases"
+      "menu  om";
+    column-gap: 60px;
+    row-gap: 32px;
+    align-items: start;
+    padding-block: 40px 0;
+  }
+
+  /* Venstre kolonne (titel + ydelser) fylder alle tre rækker og står fast,
+     mens højre side scroller forbi. Den klapper aldrig sammen på desktop */
+  .ydelser-menu {
+    grid-area: menu;
+    top: calc(var(--header-hoejde) + 16px);
+    padding-bottom: 0;
+    background: none;
+  }
+
+  .cases-titel {
+    margin-bottom: 32px;
+  }
+
+  .cases-side .ydelse-beskrivelse {
+    grid-area: beskrivelse;
+  }
+
+  /* På forsiden er .cases-liste "display: contents" på desktop.
+     Her skal den være sit eget grid med 3 kolonner */
+  .cases-side .cases-liste {
+    grid-area: cases;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 lige brede kolonner, der kan krympe */
+    margin-top: 0;
+  }
+
+  .cases-om {
+    grid-area: om;
+    margin-top: 16px;
+  }
+
+  .cases-intro {
+    max-width: 24em;
+    font-weight: 400;
+    line-height: 1.7;
+    color: var(--lightblack);
+  }
+
+  /* Hele teksten vises altid på desktop, så knappen skjules */
+  .cases-broedtekst,
+  .cases-broedtekst.er-aaben {
+    max-height: none;
+  }
+
+  .laes-mere-knap {
+    display: none;
+  }
+
+  .kontakt-sektion {
+    padding-block: 120px 60px;
+  }
+
+  .kontakt-overskrift {
+    font-size: var(--h3);
+  }
+
+  body:has(.kontakt-sektion) .footer-mails {
+    display: block;
+  }
 }
 
 

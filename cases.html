@@ -1,65 +1,344 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="da">
-  <head>
-    <meta charset="UTF-8" />
-    <!-- Gør siden responsiv på mobil -->
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Popvirket – Kreative projektledere for popkulturen</title>
-    <meta
-      name="description"
-      content="Popvirket er kreative projektledere for popkulturen. Vi bygger artister, festivaler og brands."
-    />
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <!-- HEADER: fast menu øverst på alle sider -->
-    <header class="site-header">
-      <a href="index.html" class="logo">
-        <img src="img/popvirket-logo.svg" alt="Popvirket logo" />
-      </a>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cases – Popvirket</title>
+  <meta name="description" content="Vi er kreative projektledere for popkulturen. Vi bygger artister, festivaler og brands, fra idé til scene.">
 
-      <!-- Knap til mobilmenu -->
-      <button class="menu-toggle" aria-label="Åbn menu" aria-expanded="false">
-        Menu
-      </button>
+  <!-- Skrifttype: Geist fra Google Fonts (400 = brødtekst, 500 = overskrifter, 600 = ydelser) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 
-      <nav class="main-nav">
-        <ul>
-          <li><a href="index.html">Forside</a></li>
-          <li><a href="cases.html">Cases</a></li>
-          <li><a href="om.html">Om Popvirket</a></li>
-          <li><a href="kontakt.html" class="btn-kontakt">Kontakt</a></li>
-        </ul>
-      </nav>
-    </header>
+  <!-- Lenis: et lille bibliotek, der giver blød scroll (ikke et framework) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer: scripts køres først, når HTML'en er læst færdig, og i den rækkefølge de står -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
 
-    <main>
-      <main>
-        <h1>Cases</h1>
-        <!-- YDELSER sammen med de cases, der viser dem -->
-        <section class="ydelser-cases"></section>
-      </main>
-    </main>
+  <!-- Genvej for tastaturbrugere: hop direkte forbi menuen -->
+  <a class="spring-over" href="#indhold">Spring til indhold</a>
 
-    <!-- FOOTER: kontakt og sociale medier på alle sider -->
-    <footer class="site-footer">
-      <p><a href="mailto:[mail]">[mail]</a></p>
-      <p><a href="tel:[telefon]">[telefon]</a></p>
-      <ul class="some">
-        <li>
-          <a href="[instagram-link]" target="_blank" rel="noopener"
-            >Instagram</a
-          >
-        </li>
-        <li>
-          <a href="[tiktok-link]" target="_blank" rel="noopener">TikTok</a>
-        </li>
-        <li>
-          <a href="[linkedin-link]" target="_blank" rel="noopener">LinkedIn</a>
+  <!-- ========== 1. MENU ========== -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="img/ikoner/pink.png" alt="Popvirket – til forsiden" width="233" height="180">
+    </a>
+
+    <!-- Burgerknap: vises kun på mobil. aria-expanded opdateres af main.js -->
+    <button class="menu-knap" type="button" aria-expanded="false" aria-controls="hovedmenu" aria-label="Åbn menu">
+      <span class="menu-knap-streg"></span>
+      <span class="menu-knap-streg"></span>
+      <span class="menu-knap-streg"></span>
+    </button>
+
+    <nav id="hovedmenu" class="nav" aria-label="Hovedmenu">
+      <ul class="nav-links">
+        <li><a href="cases.html" aria-current="page">Cases</a></li>
+        <li><a href="om-popvirket.html">Om Popvirket</a></li>
+        <li><a href="kontakt.html">Kontakt os</a></li>
+        <!-- Sprogvalg: kun visuelt for nu (gør ingenting endnu) -->
+        <li class="sprog">
+          <button type="button" class="sprog-knap" aria-pressed="true" lang="da">DK</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" class="sprog-knap" aria-pressed="false" lang="en">EN</button>
         </li>
       </ul>
-    </footer>
 
-    <script src="js/main.js"></script>
-  </body>
+      <!-- PLADSHOLDER: href="#" skal erstattes med Popvirkets rigtige profil-links -->
+      <ul class="some">
+        <li><a href="#" aria-label="Popvirket på LinkedIn"><img src="img/ikoner/linkedin.webp" alt="" width="88" height="86"></a></li>
+        <li><a href="#" aria-label="Popvirket på Instagram"><img src="img/ikoner/instagram.webp" alt="" width="88" height="86"></a></li>
+        <li><a href="#" aria-label="Popvirket på TikTok"><img src="img/ikoner/tiktok.webp" alt="" width="88" height="86"></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- class="cases-side": bruges i CSS'en til det, der kun gælder for Cases-siden -->
+  <main id="indhold" class="cases-side">
+
+    <!-- ========== YDELSER + CASES ==========
+         Samme HTML og klasser som ydelserne og artist-griddet på forsiden,
+         så den fælles CSS og JavaScript virker her uden ændringer.
+         id="ydelser": "Læs mere" på forsiden linker hertil (cases.html#ydelser) -->
+    <section class="ydelser" id="ydelser" aria-labelledby="cases-titel">
+      <!-- Venstre side: titel + ydelser. Fast (sticky) når man scroller.
+           På mobil klapper den sammen til én knap (main.js, afsnit 8) -->
+      <div class="ydelser-menu">
+        <h1 id="cases-titel" class="cases-titel">Cases</h1>
+
+        <!-- Kun på mobil, når menuen er klappet sammen: viser den valgte
+             ydelse og åbner listen igen -->
+        <button type="button" class="ydelser-toggle" aria-expanded="false" aria-controls="ydelser-liste">
+          <span class="ydelser-toggle-tekst">Content og sociale medier</span>
+          <span class="ydelser-toggle-pil" aria-hidden="true">▾</span>
+        </button>
+
+        <!-- data-ydelse: et kort navn for ydelsen. Cases med samme navn i
+             data-ydelser vises, når man klikker (main.js) -->
+        <ul class="ydelser-liste" id="ydelser-liste">
+          <li>
+            <button type="button" class="ydelse er-aktiv" aria-pressed="true" data-ydelse="content"
+                    data-beskrivelse="Indhold, der taler popkulturens sprog og rammer publikum der, hvor de er.">
+              Content og sociale medier
+            </button>
+          </li>
+          <li>
+            <button type="button" class="ydelse" aria-pressed="false" data-ydelse="branding"
+                    data-beskrivelse="Vi bygger et univers omkring artisten, som publikum kan genkende og blive i.">
+              Artistbranding og world building
+            </button>
+          </li>
+          <li>
+            <button type="button" class="ydelse" aria-pressed="false" data-ydelse="events"
+                    data-beskrivelse="Oplevelser, der samler publikum, og viden om popkultur, vi gerne deler.">
+              Events, workshops og undervisning
+            </button>
+          </li>
+          <li>
+            <button type="button" class="ydelse" aria-pressed="false" data-ydelse="projektledelse"
+                    data-beskrivelse="Vi holder styr på helheden, så den gode idé også ender på scenen.">
+              Kreativ projektledelse
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="ydelse-beskrivelse">
+        <!-- aria-live: skærmlæsere læser den nye tekst op, når den skifter -->
+        <p class="ydelse-tekst" aria-live="polite">Indhold, der taler popkulturens sprog og rammer publikum der, hvor de er.</p>
+      </div>
+
+        <!-- data-ydelser: hvilke ydelser casen hører til (flere adskilles med mellemrum) -->
+        <div class="cases-liste">
+          <a class="case" href="cases.html" data-ydelser="content branding projektledelse">
+            <figure>
+              <img src="img/cases/erika.webp" alt="" loading="lazy" width="344" height="344">
+              <figcaption>
+                <span class="case-navn">Erika Jane</span>
+              </figcaption>
+            </figure>
+          </a>
+          <a class="case" href="cases.html" data-moerk data-ydelser="content">
+            <figure>
+              <img src="img/cases/berg.webp" alt="" loading="lazy" width="344" height="344">
+              <figcaption>
+                <span class="case-navn">BERG</span>
+              </figcaption>
+            </figure>
+          </a>
+          <a class="case" href="cases.html" data-moerk data-ydelser="content">
+            <figure>
+              <img src="img/cases/uro.webp" alt="" loading="lazy" width="344" height="344">
+              <figcaption>
+                <span class="case-navn">URO</span>
+              </figcaption>
+            </figure>
+          </a>
+          <a class="case" href="cases.html" data-moerk data-ydelser="content">
+            <figure>
+              <img src="img/cases/ella-augusta.webp" alt="" loading="lazy" width="344" height="344">
+              <figcaption>
+                <span class="case-navn">Ella Augusta</span>
+              </figcaption>
+            </figure>
+          </a>
+          <a class="case" href="cases.html" data-moerk data-ydelser="content">
+            <figure>
+              <img src="img/cases/kind-mod-kind.webp" alt="" loading="lazy" width="344" height="344">
+              <figcaption>
+                <span class="case-navn">Kind mod Kind</span>
+              </figcaption>
+            </figure>
+          </a>
+          <a class="case" href="cases.html" data-ydelser="content branding projektledelse">
+            <figure>
+              <img src="img/cases/mille.webp" alt="" loading="lazy" width="344" height="344">
+              <figcaption>
+                <span class="case-navn">Mille</span>
+              </figcaption>
+            </figure>
+          </a>
+          <a class="case" href="cases.html" data-ydelser="content">
+            <figure>
+              <img src="img/cases/marstein-x-tobias-rahim.webp" alt="" loading="lazy" width="344" height="344">
+              <figcaption>
+                <span class="case-navn">Marstein X Tobias Rahim</span>
+              </figcaption>
+            </figure>
+          </a>
+          <a class="case" href="cases.html" data-moerk data-ydelser="content branding projektledelse">
+            <figure>
+              <img src="img/cases/mia.webp" alt="" loading="lazy" width="344" height="344">
+              <figcaption>
+                <span class="case-navn">Mia</span>
+              </figcaption>
+            </figure>
+          </a>
+          <!-- Tise: to billeder. Billede 2 toner frem ved hover (kun CSS).
+               Det ligger først af events-casene, så det vises først under ydelsen -->
+          <a class="case" href="cases.html" data-ydelser="events">
+            <figure>
+              <img src="img/cases/tise-2.webp" alt="Tre personer jubler med armene i vejret ved et festbord" loading="lazy" width="344" height="344">
+              <img class="case-billede-2" src="img/cases/tise-1.webp" alt="" loading="lazy" width="344" height="344">
+              <figcaption>
+                <span class="case-navn">Tise</span>
+              </figcaption>
+            </figure>
+          </a>
+          <!-- PLADSHOLDER: DSB har intet billede endnu, så kun navnet vises -->
+          <div class="case case-tekst" data-ydelser="content">
+            <p class="case-tekst-navn">DSB</p>
+          </div>
+          <a class="case" href="cases.html" data-ydelser="events">
+            <figure>
+              <img src="img/cases/danish-songwriting-academy.webp" alt="" loading="lazy" width="344" height="344">
+              <figcaption>
+                <span class="case-navn">Danish Songwriting Academy</span>
+              </figcaption>
+            </figure>
+          </a>
+          <!-- case-rund: logoet er rundt med gennemsigtig baggrund -->
+          <a class="case case-rund" href="cases.html" data-ydelser="events">
+            <figure>
+              <img src="img/cases/bandakademiet.webp" alt="" loading="lazy" width="344" height="344">
+              <figcaption>
+                <span class="case-navn">Bandakademiet</span>
+              </figcaption>
+            </figure>
+          </a>
+          <a class="case" href="cases.html" data-ydelser="events">
+            <figure>
+              <img src="img/cases/she-can-play.webp" alt="" loading="lazy" width="344" height="344">
+              <figcaption>
+                <span class="case-navn">She Can Play</span>
+              </figcaption>
+            </figure>
+          </a>
+          <a class="case case-rund" href="cases.html" data-moerk data-ydelser="events">
+            <figure>
+              <img src="img/cases/dansk-musikerforbund.webp" alt="" loading="lazy" width="344" height="344">
+              <figcaption>
+                <span class="case-navn">Dansk Musikerforbund</span>
+              </figcaption>
+            </figure>
+          </a>
+          <a class="case" href="cases.html" data-moerk data-ydelser="events">
+            <figure>
+              <img src="img/cases/folkehuset-absalon.webp" alt="" loading="lazy" width="344" height="344">
+              <figcaption>
+                <span class="case-navn">Folkehuset Absalon</span>
+              </figcaption>
+            </figure>
+          </a>
+          <a class="case" href="cases.html" data-moerk data-ydelser="content projektledelse">
+            <figure>
+              <img src="img/cases/syd-for-solen.webp" alt="" loading="lazy" width="344" height="344">
+              <figcaption>
+                <span class="case-navn">Syd for Solen</span>
+              </figcaption>
+            </figure>
+          </a>
+          <a class="case" href="cases.html" data-moerk data-ydelser="content projektledelse">
+            <figure>
+              <img src="img/cases/smukfest.webp" alt="" loading="lazy" width="344" height="344">
+              <figcaption>
+                <span class="case-navn">Smukfest</span>
+              </figcaption>
+            </figure>
+          </a>
+        </div>
+
+      <!-- Én tekstblok pr. ydelse. Ligesom casene har de data-ydelser,
+           så kun blokken til den valgte ydelse vises (main.js, afsnit 2) -->
+      <div class="cases-om">
+        <div class="ydelse-indhold" data-ydelser="content">
+          <h2 class="cases-intro">Vi ved, hvad der virker på TikTok og Instagram, fordi vi selv står på scenen hver dag.</h2>
+          <p class="cases-broedtekst">Vi laver content til artister, festivaler og brands, fra idé og koncept til optagelse og opslag. Det kan være en release-kampagne, en videoserie op til en festival eller en fast tone of voice på jeres kanaler. Fordi vi selv laver indhold til et ungt publikum, ved vi, hvad der fanger, og hvad der bliver scrollet forbi. Vi sørger for, at indholdet føles naturligt og passer til jer, så det ikke ligner reklame.</p>
+        </div>
+        <div class="ydelse-indhold" data-ydelser="branding">
+          <h2 class="cases-intro">En artist er mere end musikken. Det er udtrykket, historien og alt det, der går igen.</h2>
+          <p class="cases-broedtekst">Vi hjælper artister og management med at finde ud af, hvem artisten er, og hvordan det skal ses og høres. Det kan være visuel identitet, tone of voice, et koncept til en udgivelse eller en rød tråd, der går igen fra cover til koncert og sociale medier. Vi tager udgangspunkt i artisten og musikken og bygger et univers, der er genkendeligt og gennemgående, og som giver publikum noget at følge med i.</p>
+        </div>
+        <div class="ydelse-indhold" data-ydelser="events">
+          <h2 class="cases-intro">Vi står både på scenen som værter og bag den som arrangører, og vi deler gerne ud af det, vi har lært.</h2>
+          <p class="cases-broedtekst">Vi udvikler og afvikler events for artister, festivaler og brands, fra den første idé til afviklingen på dagen, og vi har blandt andet lavet events med Absalon og Tise. Vi kan også være værter eller eksperter, når I skal præsentere noget for et publikum. Derudover holder vi workshops og oplæg om popkultur, sociale medier og musikbranchen for musikmiljøet, blandt andet hos Danish Songwriting Academy, Band Akademiet, She Can Play og Dansk Musikerforbund.</p>
+        </div>
+        <div class="ydelse-indhold" data-ydelser="projektledelse">
+          <h2 class="cases-intro">Fra første idé til færdigt resultat, med ét bureau, der forstår både musikken og branchen.</h2>
+          <p class="cases-broedtekst">Et projekt i musikbranchen har mange led: artist, management, pladeselskab, fotograf, producer og festival. Vi samler trådene og sørger for, at alle arbejder mod det samme mål. Vi lægger planen, holder styr på deadlines og sørger for, at det kreative ikke går tabt undervejs. I får én kontakt, der kender branchen indefra og taler samme sprog som artisten.</p>
+        </div>
+        <!-- Kun på mobil: viser resten af teksten (main.js, afsnit 7) -->
+        <button type="button" class="laes-mere-knap" aria-expanded="false">Læs mere</button>
+      </div>
+    </section>
+
+    <!-- ========== KONTAKT ========== -->
+    <section class="kontakt-sektion" aria-labelledby="kontakt-titel">
+      <h2 id="kontakt-titel" class="kontakt-overskrift">Skriv til os på</h2>
+      <ul class="kontakt-mails">
+        <li><a href="mailto:info@popvirket.dk">info@popvirket.dk</a></li>
+        <li><a href="mailto:ema@popvirket.dk">ema@popvirket.dk</a></li>
+        <li><a href="mailto:thomas@popvirket.dk">thomas@popvirket.dk</a></li>
+      </ul>
+
+      <p class="kontakt-undertitel">Eller her</p>
+
+      <!-- PLADSHOLDER: Formularen sender ikke noget endnu. Den skal kobles til en
+           formular-tjeneste (action="..."), når kontaktsiden laves.
+           Felternes navne står ikke i Figma – tjek dem. Labels er skjult visuelt,
+           så designet ser ud som i Figma, men skærmlæsere kan stadig læse dem. -->
+      <form class="kontakt-formular" action="#" method="post">
+        <label class="visuelt-skjult" for="kontakt-navn">Navn</label>
+        <input type="text" id="kontakt-navn" name="navn" autocomplete="name">
+
+        <label class="visuelt-skjult" for="kontakt-mail">E-mail</label>
+        <input type="email" id="kontakt-mail" name="email" autocomplete="email">
+
+        <label class="visuelt-skjult" for="kontakt-telefon">Telefon</label>
+        <input type="tel" id="kontakt-telefon" name="telefon" autocomplete="tel">
+
+        <label class="visuelt-skjult" for="kontakt-besked">Besked</label>
+        <textarea id="kontakt-besked" name="besked" rows="8"></textarea>
+
+        <!-- PLADSHOLDER: Send-knappen findes ikke i Figma, men en formular skal have en -->
+        <button type="submit" class="kontakt-knap">Send</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ========== 8. FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer-mails">
+      <!-- Overskriften vises kun på mobil (som i Figma-mobildesignet) -->
+      <p class="footer-overskrift">Skriv til os på</p>
+      <ul>
+        <li><a href="mailto:info@popvirket.dk">info@popvirket.dk</a></li>
+        <li><a href="mailto:ema@popvirket.dk">ema@popvirket.dk</a></li>
+        <li><a href="mailto:thomas@popvirket.dk">thomas@popvirket.dk</a></li>
+      </ul>
+    </div>
+
+    <img class="footer-logo" src="img/popvirket_tekst_rhinesten.webp" alt="Popvirket" loading="lazy" width="462" height="270">
+
+    <p class="footer-cvr">CVR 46054547</p>
+  </footer>
+
+  <!-- ========== 9. SVÆVENDE KONTAKTKNAPPER ========== -->
+  <div class="kontakt-float">
+    <!-- PLADSHOLDER: telefonnummeret mangler – udskift +4500000000 -->
+    <a href="tel:+4500000000" aria-label="Ring til Popvirket">
+      <img src="img/ikoner/telefon.webp" alt="" width="128" height="125">
+    </a>
+    <a href="mailto:info@popvirket.dk" aria-label="Skriv en mail til Popvirket">
+      <img src="img/ikoner/brev.webp" alt="" width="128" height="125">
+    </a>
+  </div>
+
+</body>
 </html>
