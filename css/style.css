@@ -5,26 +5,45 @@
    (768px = tablet, 1024px = desktop).
    ========================================================= */
 
-
 /* ---------- 1. Designguide (variabler) ---------- */
 :root {
   /* Farver */
-  --white: #F6F6F6;
-  --black: #1A1C20;
+  --white: #f6f6f6;
+  --black: #1a1c20;
   --lightblack: #525252;
-  --pink: #FF7A9D;
-  --yellow: #FFFFDA;
+  --pink: #ff7a9d;
+  --yellow: #ffffda;
 
   /* Skrifttype */
   --font: "Geist", Arial, sans-serif;
 
   /* Tekststørrelser (som text styles i Figma). Bruges på alle sider.
      clamp(mindst, flydende, størst): mobil → desktop. Udgangspunkt: Om Popvirket */
-  --tekst-h1: clamp(2rem, 1.2rem + 2vw, 2.75rem);       /* 32px → 44px: sidetitler og store statements */
-  --tekst-h2: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);      /* 24px → 32px: store tekster i sektioner */
-  --tekst-h3: clamp(1.25rem, 1rem + 0.6vw, 1.5rem);     /* 20px → 24px: små overskrifter, ydelser, navne */
-  --tekst-brod: clamp(1rem, 0.9rem + 0.35vw, 1.25rem);  /* 16px → 20px: brødtekst */
-  --tekst-lille: clamp(0.875rem, 0.85rem + 0.15vw, 1rem); /* 14px → 16px: roller o.l. */
+  --tekst-h1: clamp(
+    2rem,
+    1.2rem + 2vw,
+    2.75rem
+  ); /* 32px → 44px: sidetitler og store statements */
+  --tekst-h2: clamp(
+    1.5rem,
+    1.1rem + 1.2vw,
+    2rem
+  ); /* 24px → 32px: store tekster i sektioner */
+  --tekst-h3: clamp(
+    1.25rem,
+    1rem + 0.6vw,
+    1.5rem
+  ); /* 20px → 24px: små overskrifter, ydelser, navne */
+  --tekst-brod: clamp(
+    1rem,
+    0.9rem + 0.35vw,
+    1.25rem
+  ); /* 16px → 20px: brødtekst */
+  --tekst-lille: clamp(
+    0.875rem,
+    0.85rem + 0.15vw,
+    1rem
+  ); /* 14px → 16px: roller o.l. */
 
   /* Linjehøjder og afstand under overskrifter, ens på alle sider */
   --linje-overskrift: 1.2;
@@ -33,8 +52,8 @@
   --afstand-top: 12px; /* afstand fra topmenuen til sidens titel – ens på alle sider */
 
   /* Menu og footer har deres egne størrelser (uændret) */
-  --menu: clamp(1rem, 0.9rem + 0.25vw, 1.125rem);       /* 16px → 18px */
-  --footer: clamp(1rem, 0.95rem + 0.15vw, 1.125rem);    /* 16px → 18px */
+  --menu: clamp(1rem, 0.9rem + 0.25vw, 1.125rem); /* 16px → 18px */
+  --footer: clamp(1rem, 0.95rem + 0.15vw, 1.125rem); /* 16px → 18px */
 
   /* Figma angiver letter-spacing som -1.9 %. Det svarer til -0.019em
      (fx -0.475px ved 25px), så det skalerer med skriftstørrelsen */
@@ -45,7 +64,6 @@
   --max-bredde: 1512px;
   --header-hoejde: 67px; /* topmenuens højde (bruges af ydelsesmenuen på Cases-siden) */
 }
-
 
 /* ---------- 2. Nulstilling og basis ---------- */
 *,
@@ -121,7 +139,11 @@ h3 {
   letter-spacing: var(--tracking);
 }
 
-h1, h2, h3, p, ul {
+h1,
+h2,
+h3,
+p,
+ul {
   margin: 0;
 }
 
@@ -194,7 +216,6 @@ main,
   padding-inline: var(--kant);
 }
 
-
 /* ---------- 3. Menu (mobil) ---------- */
 /* sticky: menuen ligger øverst og følger med, når man scroller.
    Baggrunden er bevidst gennemsigtig, så indholdet kan ses igennem */
@@ -229,7 +250,10 @@ main,
   display: block;
   height: 2px;
   background-color: var(--black);
-  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.3s ease;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease,
+    background-color 0.3s ease;
 }
 
 /* Når menuen er åben, bliver stregerne til et kryds */
@@ -259,11 +283,15 @@ main,
   flex-direction: column;
   gap: 32px;
   padding: 96px var(--kant) 40px; /* plads til logo og knap øverst */
-  background-color: var(--white); /* panelet dækker toppen, så intet skinner igennem */
+  background-color: var(
+    --white
+  ); /* panelet dækker toppen, så intet skinner igennem */
   border-bottom: 2px solid var(--pink);
   clip-path: inset(0 0 100% 0);
   visibility: hidden; /* lukket menu kan ikke nås med tab-tasten */
-  transition: clip-path 0.5s cubic-bezier(0.7, 0, 0.2, 1), visibility 0s 0.5s;
+  transition:
+    clip-path 0.5s cubic-bezier(0.7, 0, 0.2, 1),
+    visibility 0s 0.5s;
 }
 
 .nav.er-aaben {
@@ -288,7 +316,9 @@ main,
 .some {
   opacity: 0;
   transform: translateY(12px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
 }
 
 .nav.er-aaben .nav-links li,
@@ -297,11 +327,21 @@ main,
   transform: none;
 }
 
-.nav.er-aaben .nav-links li:nth-child(1) { transition-delay: 0.15s; }
-.nav.er-aaben .nav-links li:nth-child(2) { transition-delay: 0.2s; }
-.nav.er-aaben .nav-links li:nth-child(3) { transition-delay: 0.25s; }
-.nav.er-aaben .nav-links li:nth-child(4) { transition-delay: 0.3s; }
-.nav.er-aaben .some { transition-delay: 0.35s; }
+.nav.er-aaben .nav-links li:nth-child(1) {
+  transition-delay: 0.15s;
+}
+.nav.er-aaben .nav-links li:nth-child(2) {
+  transition-delay: 0.2s;
+}
+.nav.er-aaben .nav-links li:nth-child(3) {
+  transition-delay: 0.25s;
+}
+.nav.er-aaben .nav-links li:nth-child(4) {
+  transition-delay: 0.3s;
+}
+.nav.er-aaben .some {
+  transition-delay: 0.35s;
+}
 
 /* Siden bag menuen kan ikke scrolles, mens menuen er åben */
 body.menu-aaben {
@@ -348,12 +388,10 @@ body.menu-aaben {
   background-color: var(--white);
 }
 
-
 /* ---------- 4. Overskrift og hero ---------- */
 .intro {
   padding-top: var(--afstand-top);
 }
-
 
 /* .hero er et link (a). display: block gør, at det fylder hele bredden
    som en almindelig boks */
@@ -376,7 +414,6 @@ body.menu-aaben {
   display: none !important;
 }
 
-
 /* ---------- 5. Tekst + cases (mobil = vandret karrusel) ---------- */
 .cases {
   padding-top: 40px;
@@ -390,7 +427,9 @@ body.menu-aaben {
   display: flex;
   gap: 16px;
   margin-top: 32px;
-  margin-inline-end: calc(var(--kant) * -1); /* karrusellen går helt ud til højre kant */
+  margin-inline-end: calc(
+    var(--kant) * -1
+  ); /* karrusellen går helt ud til højre kant */
   overflow-x: auto;
   scroll-snap-type: x mandatory; /* billederne "klikker" på plads, når man swiper */
 }
@@ -444,9 +483,15 @@ body.menu-aaben {
   text-align: right;
   /* MOBIL (standard): et ekstra mørkt tint bag teksten, så navnet altid kan læses.
      Gradienten går fra mørk i bunden til gennemsigtig opad */
-  background: linear-gradient(to top, rgba(26, 28, 32, 0.75), rgba(26, 28, 32, 0));
+  background: linear-gradient(
+    to top,
+    rgba(26, 28, 32, 0.75),
+    rgba(26, 28, 32, 0)
+  );
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5); /* skygge, så navnet kan læses på lyse billeder */
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
 }
 
 .case-navn {
@@ -458,7 +503,6 @@ body.menu-aaben {
 
 /* HOVER: kun på skærme med mus/trackpad. På touch-skærme vises navnet hele tiden */
 @media (hover: hover) {
-
   /* Tint er skjult, indtil man holder musen over */
   .case figure::after {
     opacity: 0;
@@ -497,7 +541,6 @@ body.menu-aaben {
   display: none;
 }
 
-
 /* ---------- 6. Partnere ---------- */
 .partnere {
   margin-top: 56px;
@@ -517,7 +560,10 @@ body.menu-aaben {
 }
 
 .partner-navn {
-  font-size: min(12.6cqi, 11.875rem); /* "SYD FOR SOLEN" fylder hele bredden, højst 190px */
+  font-size: min(
+    12.6cqi,
+    11.875rem
+  ); /* "SYD FOR SOLEN" fylder hele bredden, højst 190px */
   white-space: nowrap;
   font-weight: 500;
   line-height: 1.3;
@@ -534,7 +580,6 @@ body.menu-aaben {
   overflow: hidden;
   clip-path: inset(50%);
 }
-
 
 /* ---------- 7. Ydelser ---------- */
 .ydelser {
@@ -607,7 +652,6 @@ body.menu-aaben {
   color: var(--pink);
 }
 
-
 /* ---------- 8. Showreel ---------- */
 .showreel {
   padding-bottom: 40px;
@@ -629,11 +673,11 @@ body.menu-aaben {
 /* Fra Wistias embed-kode: mens afspilleren indlæses, vises et sløret
    forhåndsbillede i samme format (padding-top 58.33% = 7:12 = videoens højde) */
 wistia-player[media-id="1cicd8besc"]:not(:defined) {
-  background: center / contain no-repeat url("https://fast.wistia.com/embed/medias/1cicd8besc/swatch");
+  background: center / contain no-repeat
+    url("https://fast.wistia.com/embed/medias/1cicd8besc/swatch");
   filter: blur(5px);
   padding-top: 58.33%;
 }
-
 
 /* ---------- 9. Footer (mobil) ---------- */
 .footer {
@@ -675,7 +719,6 @@ wistia-player[media-id="1cicd8besc"]:not(:defined) {
   letter-spacing: 0;
 }
 
-
 /* ---------- 10. Svævende kontaktknapper ---------- */
 .kontakt-float {
   position: fixed;
@@ -695,12 +738,10 @@ wistia-player[media-id="1cicd8besc"]:not(:defined) {
   transform: scale(1.08);
 }
 
-
 /* =========================================================
    TABLET – fra 768px
    ========================================================= */
 @media (min-width: 768px) {
-
   /* Cases bliver et grid med 3 kolonner i stedet for en karrusel */
   .cases-liste {
     display: grid;
@@ -730,12 +771,10 @@ wistia-player[media-id="1cicd8besc"]:not(:defined) {
   }
 }
 
-
 /* =========================================================
    DESKTOP – fra 1024px
    ========================================================= */
 @media (min-width: 1024px) {
-
   :root {
     --kant: 23px;
     --header-hoejde: 80px;
@@ -790,7 +829,11 @@ wistia-player[media-id="1cicd8besc"]:not(:defined) {
     font-weight: 400;
     line-height: 1.7;
     letter-spacing: var(--tracking);
-    gap: clamp(24px, 3vw, 44px); /* luft mellem links (Figmas 67px i mindre skala) */
+    gap: clamp(
+      24px,
+      3vw,
+      44px
+    ); /* luft mellem links (Figmas 67px i mindre skala) */
   }
 
   .some {
@@ -872,7 +915,6 @@ wistia-player[media-id="1cicd8besc"]:not(:defined) {
     width: 128px;
   }
 }
-
 
 /* ===== CASES-SIDEN ===== */
 /* Genbruger .ydelser, .ydelse, .ydelse-beskrivelse, .cases-liste og .case
@@ -962,14 +1004,19 @@ wistia-player[media-id="1cicd8besc"]:not(:defined) {
   opacity: 0;
   visibility: hidden;
   transform: translateY(-8px);
-  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s 0.3s;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s 0.3s;
 }
 
 .ydelser-vaelger.er-aaben .ydelser-liste {
   opacity: 1;
   visibility: visible;
   transform: none;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
 }
 
 /* Når man vælger en ydelse på mobil, scroller siden hertil (main.js, afsnit 7).
@@ -989,7 +1036,6 @@ wistia-player[media-id="1cicd8besc"]:not(:defined) {
   gap: 24px;
   margin-top: 40px;
 }
-
 
 /* På mobil vises kun de første 5 linjer (5 × linjehøjden 1.6 = 8em).
    transition på max-height gør, at teksten folder sig blødt ud */
@@ -1022,7 +1068,6 @@ wistia-player[media-id="1cicd8besc"]:not(:defined) {
 .kontakt-sektion {
   padding-block: 56px 40px;
 }
-
 
 .kontakt-mails {
   display: flex;
@@ -1170,7 +1215,6 @@ body:has(.kontakt-sektion) .footer-mails {
 /* --- Desktop: to kolonner. Titel og ydelser til venstre,
        beskrivelse, cases og tekst til højre --- */
 @media (min-width: 1024px) {
-
   /* grid-template-areas giver hvert område et navn, så man kan "tegne" layoutet */
   .cases-side .ydelser {
     display: grid;
@@ -1231,7 +1275,10 @@ body:has(.kontakt-sektion) .footer-mails {
   .cases-side .cases-liste {
     grid-area: cases;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr)); /* 3 lige brede kolonner, der kan krympe */
+    grid-template-columns: repeat(
+      3,
+      minmax(0, 1fr)
+    ); /* 3 lige brede kolonner, der kan krympe */
     margin-top: 0;
   }
 
@@ -1259,7 +1306,6 @@ body:has(.kontakt-sektion) .footer-mails {
   }
 }
 
-
 /* ===== OM POPVIRKET ===== */
 /* Genbruger menu, footer, kontaktsektionen og case-kortet. Her står kun det nye.
    Siden har to afsnit (.om): "Om Popvirket" og "Ema og Thomas". */
@@ -1276,7 +1322,6 @@ body:has(.kontakt-sektion) .footer-mails {
 .om-team-sektion {
   margin-top: 64px;
 }
-
 
 .om-indhold {
   display: flex;
@@ -1408,7 +1453,6 @@ body:has(.kontakt-sektion) .footer-mails {
   }
 }
 
-
 /* ===== CASE-SIDE (fx Ericka Jane) ===== */
 /* Genbruger Om Popvirket-layoutet (.om). Her står kun det nye:
    brødkrummestien og venstre kolonne med titel + billede. */
@@ -1495,7 +1539,6 @@ body:has(.kontakt-sektion) .footer-mails {
   }
 }
 
-
 /* ===== KONTAKT ===== */
 /* Siden genbruger kontaktsektionen fra de andre sider uden at ændre HTML'en.
    Her står kun layoutet, som er anderledes på Kontakt-siden. */
@@ -1542,7 +1585,6 @@ body:has(.kontakt-sektion) .footer-mails {
 /* --- Fra tablet (768px): to kolonner. Titel og mails til venstre,
        formularen til højre, så hele bredden bruges --- */
 @media (min-width: 768px) {
-
   /* main bliver et grid, og display: contents på sektionen gør, at dens
      børn (mails og formular) placeres direkte i main's grid */
   .kontakt-side {
@@ -1620,7 +1662,6 @@ body:has(.kontakt-sektion) .footer-mails {
     justify-self: start;
   }
 }
-
 
 /* Respektér brugere, der har slået animationer fra i systemet */
 @media (prefers-reduced-motion: reduce) {
